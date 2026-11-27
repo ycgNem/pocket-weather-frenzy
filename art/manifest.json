@@ -1,0 +1,1753 @@
+{
+  "version": 1,
+  "milestone": "M1 and M2",
+  "note": "Every M1 batch is generated and in the game except m1-05 (deferred). The M2 batches (m2-01, m2-02) are generated and in the game, not yet reviewed by the owner. Set status to done when an asset is approved.",
+  "style": {
+    "paletteFile": "art/palette.json",
+    "paletteName": "Jam Jar 24",
+    "description": "cozy desk terrarium pixel art, side view, soft dark-ink outline, three-step shading, warm lamp light from the upper left, hue-shifted shadows, no dithering, clean readable silhouettes",
+    "anchors": {
+      "48": "art/anchors/anchor-48.png",
+      "32": "art/anchors/anchor-32.png"
+    }
+  },
+  "batches": [
+    {
+      "id": "m1-01-tiles-48",
+      "result": "Done on the second run (v2), which used two v1 tiles as style images. Exported tiles are post-processed: shifted so the ground top sits at y=22 on every tile, side gaps closed, ground extended to the bottom edge. Untouched originals are in art/source/tiles/.",
+      "tool": "create_1_direction_object",
+      "params": {
+        "size": 48,
+        "view": "sidescroller",
+        "usePalette": true
+      },
+      "estCost": 10,
+      "description": "small terrarium terrain tile seen from the side, a 48 pixel wide slice of ground with things growing on top, flat soil base along the bottom edge so tiles line up in a row, cozy pixel art",
+      "pickAnchor": "the best Meadow becomes art/anchors/anchor-48.png",
+      "assets": [
+        {
+          "key": "tile.dirt",
+          "file": "public/assets/tiles/dirt.png",
+          "prompt": "bare dry cracked dirt, a few pebbles, nothing growing",
+          "status": "done",
+          "pixellabId": "fbe0ef44-e5cf-4597-b39d-e14226e922ef"
+        },
+        {
+          "key": "tile.dirt.wet",
+          "file": "public/assets/tiles/dirt_wet.png",
+          "prompt": "bare dark wet soil with small puddles and pebbles",
+          "status": "done",
+          "pixellabId": "05c49576-6039-43f6-8b01-93281ec01a3f"
+        },
+        {
+          "key": "tile.meadow.dry",
+          "file": "public/assets/tiles/meadow_dry.png",
+          "prompt": "patchy pale grass, a few drooping stems, thirsty",
+          "status": "done",
+          "pixellabId": "a2c72c3e-46dd-4ae2-83a6-fe142ba34aa5"
+        },
+        {
+          "key": "tile.meadow",
+          "file": "public/assets/tiles/meadow.png",
+          "prompt": "lush green grass meadow with tiny pink and yellow wildflowers",
+          "status": "done",
+          "pixellabId": "ee2f75d8-2dad-46e7-a194-297ccdfb9ea0"
+        },
+        {
+          "key": "tile.fern.dry",
+          "file": "public/assets/tiles/fern_dry.png",
+          "prompt": "a few small curled fern fronds on mossy soil",
+          "status": "done",
+          "pixellabId": "4db12c52-148f-4a39-9ac6-a277219a1459"
+        },
+        {
+          "key": "tile.fern",
+          "file": "public/assets/tiles/fern.png",
+          "prompt": "dense grove of tall arching ferns and moss, deep green, damp",
+          "status": "done",
+          "pixellabId": "29dce352-b985-4059-bbfe-d1591b4c7f04"
+        },
+        {
+          "key": "tile.village.dry",
+          "file": "public/assets/tiles/village_dry.png",
+          "prompt": "three tiny mushroom houses with red caps and dark windows, dusty ground",
+          "status": "done",
+          "pixellabId": "81626e0a-73db-474f-b96f-6878188ee659"
+        },
+        {
+          "key": "tile.village",
+          "file": "public/assets/tiles/village.png",
+          "prompt": "tiny mushroom village, red-capped mushroom houses with glowing yellow windows, little doors, a miniature path",
+          "status": "done",
+          "pixellabId": "29ba7553-ebd6-4e33-ad43-07a28e1fa018"
+        },
+        {
+          "key": "tile.village.flooded",
+          "file": "public/assets/tiles/village_flooded.png",
+          "prompt": "tiny mushroom houses standing in shallow flood water, windows dark, a floating leaf boat",
+          "status": "done",
+          "pixellabId": "05e743ca-230d-47e6-899e-2109d6947e5d"
+        },
+        {
+          "key": "tile.locked",
+          "file": "public/assets/tiles/locked.png",
+          "prompt": "smooth grey river stones covering the ground, a small brass padlock resting on top",
+          "status": "done",
+          "pixellabId": "2924f2cf-41ab-4354-a8ee-511133f29bad"
+        },
+        {
+          "key": "tile.dune",
+          "file": "public/assets/tiles/dune.png",
+          "prompt": "small sand dune with ripples and one tiny cactus (M2)",
+          "status": "done",
+          "pixellabId": "a8c57098-2c87-4fbe-8cf4-5d7eba3ceb8b"
+        },
+        {
+          "key": "tile.dune.bloom",
+          "file": "public/assets/tiles/dune_bloom.png",
+          "prompt": "small sand dune bursting with bright desert flowers after rain (M2)",
+          "status": "done",
+          "pixellabId": "5388b5b9-299a-4f00-a1a2-2327465877e3"
+        },
+        {
+          "key": "tile.pond",
+          "file": "public/assets/tiles/pond.png",
+          "prompt": "small round pond with a lily pad and reeds, cross-section showing shallow blue water (M2)",
+          "status": "done",
+          "pixellabId": "c2f1acdc-fb47-47e9-b6a0-638631698125"
+        },
+        {
+          "key": "tile.peak",
+          "file": "public/assets/tiles/peak.png",
+          "prompt": "ground with a small grey rocky mountain peak capped with white snow (M3, bonus slot)",
+          "status": "done",
+          "pixellabId": "0867400a-9c94-4170-a6fb-a1675a663ac0"
+        },
+        {
+          "key": "tile.bog",
+          "file": "public/assets/tiles/bog.png",
+          "prompt": "dark boggy marsh ground with murky water, reeds and a cattail (bonus slot)",
+          "status": "done",
+          "pixellabId": "c290784a-8339-416c-a9a4-26589a275754"
+        },
+        {
+          "key": "tile.hotSpring",
+          "file": "public/assets/tiles/hot_spring.png",
+          "prompt": "rocky ground with a small steaming hot spring pool (M3, bonus slot, WEAK: floats, no full-width ground, redo before use)",
+          "status": "done",
+          "pixellabId": "91cd6c99-0d22-4ee9-9a77-3c3f196ec7e4"
+        }
+      ]
+    },
+    {
+      "id": "m1-02-gadgets-icons-32",
+      "result": "Done on the first run. 28 prompted items plus 10 useful unprompted extras kept.",
+      "tool": "create_1_direction_object",
+      "params": {
+        "size": 32,
+        "view": "sidescroller",
+        "usePalette": true
+      },
+      "estCost": 10,
+      "description": "small desk gadget or simple game icon, brass, copper, glass and wood, one clear object centred, cozy pixel art",
+      "pickAnchor": "the best Sun Lens becomes art/anchors/anchor-32.png",
+      "assets": [
+        {
+          "key": "gadget.sunLens",
+          "file": "public/assets/gadgets/sun_lens.png",
+          "prompt": "brass magnifying glass on a small hinged stand, lens catching warm light",
+          "status": "done",
+          "pixellabId": "ddc64020-ff48-47d5-9301-80b9a1ae426a"
+        },
+        {
+          "key": "gadget.dewCoil",
+          "file": "public/assets/gadgets/dew_coil.png",
+          "prompt": "spiral copper cooling coil with frost and water droplets on it",
+          "status": "done",
+          "pixellabId": "e77ac369-3848-4736-ba1b-51aa7db96908"
+        },
+        {
+          "key": "gadget.rainChime",
+          "file": "public/assets/gadgets/rain_chime.png",
+          "prompt": "tiny wind chime with glass rods hanging from a wooden ring",
+          "status": "done",
+          "pixellabId": "ba4ebb88-3b39-4da3-8357-59e889fb0e07"
+        },
+        {
+          "key": "gadget.dripChannel",
+          "file": "public/assets/gadgets/drip_channel.png",
+          "prompt": "little bamboo gutter channel carrying a trickle of water",
+          "status": "done",
+          "pixellabId": "7fd45049-4493-40ee-b7e9-b82f49468abf"
+        },
+        {
+          "key": "gadget.dropper",
+          "file": "public/assets/gadgets/dropper.png",
+          "prompt": "glass eyedropper with a red rubber bulb, a blue drop at the tip, pointing down",
+          "status": "done",
+          "pixellabId": "88b6aa5f-3951-4603-b35f-5de80b7c3a9a"
+        },
+        {
+          "key": "gadget.deskFan",
+          "file": "public/assets/gadgets/desk_fan.png",
+          "prompt": "small vintage brass desk fan facing right",
+          "status": "done",
+          "pixellabId": "55c9daf9-c2f7-4ee4-9d31-c2d95a625d50"
+        },
+        {
+          "key": "gadget.lightningRod",
+          "file": "public/assets/gadgets/lightning_rod.png",
+          "prompt": "thin copper lightning rod with a ball tip and a coiled wire base",
+          "status": "done",
+          "pixellabId": "a03ec88d-9ecf-41e9-9420-b5973d9af4f1"
+        },
+        {
+          "key": "shelf.jar",
+          "file": "public/assets/shelf/jar.png",
+          "prompt": "small sealed glass jam jar with a cork lid and green moss inside",
+          "status": "done",
+          "pixellabId": "219fea10-c7d9-4dba-8e0d-002c2caa54b7"
+        },
+        {
+          "key": "icon.bloom",
+          "file": "public/assets/icons/bloom.png",
+          "prompt": "simple five-petal golden flower icon",
+          "status": "done",
+          "pixellabId": "a178bc89-76e7-426f-8b39-d887584518fa"
+        },
+        {
+          "key": "icon.water",
+          "file": "public/assets/icons/water.png",
+          "prompt": "single blue water droplet icon",
+          "status": "done",
+          "pixellabId": "1e5295c6-a012-49ed-902f-48c9285bc1e7"
+        },
+        {
+          "key": "icon.cork",
+          "file": "public/assets/icons/cork.png",
+          "prompt": "wine cork icon, tan with a darker stamp mark",
+          "status": "done",
+          "pixellabId": "707e8d34-8498-4c3c-bc9b-dd4090457481"
+        },
+        {
+          "key": "icon.lap",
+          "file": "public/assets/icons/lap.png",
+          "prompt": "circular arrow loop icon made of blue water",
+          "status": "done",
+          "pixellabId": "3d3bc213-86c1-410e-8b8f-c44e034d9584"
+        },
+        {
+          "key": "icon.evaporate",
+          "file": "public/assets/icons/evaporate.png",
+          "prompt": "three wavy lines rising from a blue puddle icon",
+          "status": "done",
+          "pixellabId": "1064d7f3-3bc1-403b-9353-7a4a66ceb657"
+        },
+        {
+          "key": "icon.condense",
+          "file": "public/assets/icons/condense.png",
+          "prompt": "small white cloud forming from dots icon",
+          "status": "done",
+          "pixellabId": "4a55726b-2ef1-4408-9cf9-14ae2329d1ec"
+        },
+        {
+          "key": "icon.rain",
+          "file": "public/assets/icons/rain.png",
+          "prompt": "cloud with three raindrops icon",
+          "status": "done",
+          "pixellabId": "6a420301-3b4f-4fc3-b55d-f7a43edfe6b6"
+        },
+        {
+          "key": "icon.collect",
+          "file": "public/assets/icons/collect.png",
+          "prompt": "droplets flowing down into a blue pool icon",
+          "status": "done",
+          "pixellabId": "1b3be44b-1061-468b-ae05-c3fd136d6632"
+        },
+        {
+          "key": "icon.gust",
+          "file": "public/assets/icons/gust.png",
+          "prompt": "curling white wind swirl icon",
+          "status": "done",
+          "pixellabId": "57b78f92-3e08-44c6-82be-fe798327b77d"
+        },
+        {
+          "key": "icon.storm",
+          "file": "public/assets/icons/storm.png",
+          "prompt": "dark cloud with a yellow lightning bolt icon",
+          "status": "done",
+          "pixellabId": "a8cdf90e-5e48-46df-a4f3-beab2780a1d2"
+        },
+        {
+          "key": "icon.sunbeam",
+          "file": "public/assets/icons/sunbeam.png",
+          "prompt": "bright yellow sun ray icon",
+          "status": "done",
+          "pixellabId": "65883e4a-b074-40c1-9e01-1b5739ee865c"
+        },
+        {
+          "key": "icon.draft",
+          "file": "public/assets/icons/draft.png",
+          "prompt": "open window with a fluttering curtain icon",
+          "status": "done",
+          "pixellabId": "c6310fd6-40e3-47ae-acdf-b00c7cd7e8af"
+        },
+        {
+          "key": "icon.lock",
+          "file": "public/assets/icons/lock.png",
+          "prompt": "small brass padlock icon",
+          "status": "done",
+          "pixellabId": "a872178a-0d7b-4193-a792-183932ce1532"
+        },
+        {
+          "key": "icon.shelf",
+          "file": "public/assets/icons/shelf.png",
+          "prompt": "wooden shelf with two tiny jars icon",
+          "status": "done",
+          "pixellabId": "1b2b0b71-d855-4faf-9088-ec31de8df7a8"
+        },
+        {
+          "key": "icon.workbench",
+          "file": "public/assets/icons/workbench.png",
+          "prompt": "small wooden workbench with a hammer icon",
+          "status": "done",
+          "pixellabId": "d231228c-a0f2-414b-a5f1-9ea1d79bdac0"
+        },
+        {
+          "key": "icon.settings",
+          "file": "public/assets/icons/settings.png",
+          "prompt": "brass gear icon",
+          "status": "done",
+          "pixellabId": "176eaa89-48aa-49d2-aa66-746f5e2e851c"
+        },
+        {
+          "key": "icon.save",
+          "file": "public/assets/icons/save.png",
+          "prompt": "paper luggage tag with string icon",
+          "status": "done",
+          "pixellabId": "31ca60ab-172c-411d-bd12-183c8b94b53c"
+        },
+        {
+          "key": "icon.upgrade",
+          "file": "public/assets/icons/upgrade.png",
+          "prompt": "green upward arrow icon",
+          "status": "done",
+          "pixellabId": "6b12eccc-fbdb-423f-a696-948bc7c6e781"
+        },
+        {
+          "key": "icon.rainbow",
+          "file": "public/assets/icons/rainbow.png",
+          "prompt": "small rainbow arc icon",
+          "status": "done",
+          "pixellabId": "01b5368f-e97b-4d26-b5ec-45a474b2bd93"
+        },
+        {
+          "key": "icon.offline",
+          "file": "public/assets/icons/offline.png",
+          "prompt": "crescent moon with a star icon",
+          "status": "done",
+          "pixellabId": "89fd4e34-e8c8-4801-bfa6-147bc23ee469"
+        },
+        {
+          "key": "icon.hourglass",
+          "file": "public/assets/icons/hourglass.png",
+          "prompt": "unprompted extra: hourglass",
+          "status": "done",
+          "pixellabId": "d5e40dda-0a69-479a-9faf-f594dc08b96d"
+        },
+        {
+          "key": "icon.bell",
+          "file": "public/assets/icons/bell.png",
+          "prompt": "unprompted extra: brass bell (Storm Bell upgrade)",
+          "status": "done",
+          "pixellabId": "1f17aa40-cf03-4145-be7b-46db4e1cd721"
+        },
+        {
+          "key": "icon.windupKey",
+          "file": "public/assets/icons/windup_key.png",
+          "prompt": "unprompted extra: wind-up key (Wind-Up Fan node)",
+          "status": "done",
+          "pixellabId": "aa305339-2633-423a-ab8d-e16e15ba6cc4"
+        },
+        {
+          "key": "icon.lantern",
+          "file": "public/assets/icons/lantern.png",
+          "prompt": "unprompted extra: lantern (Night Light node)",
+          "status": "done",
+          "pixellabId": "130b4fb3-17a0-42b3-be12-22e951bf2c72"
+        },
+        {
+          "key": "icon.globe",
+          "file": "public/assets/icons/globe.png",
+          "prompt": "unprompted extra: globe (World in a Bottle)",
+          "status": "done",
+          "pixellabId": "81ab4997-7be3-460e-a1ea-5bda28a81cc7"
+        },
+        {
+          "key": "icon.wateringCan",
+          "file": "public/assets/icons/watering_can.png",
+          "prompt": "unprompted extra: copper watering can",
+          "status": "done",
+          "pixellabId": "36da49ce-7420-46a5-9980-92462cde23f7"
+        },
+        {
+          "key": "icon.prism",
+          "file": "public/assets/icons/prism.png",
+          "prompt": "unprompted extra: glass prism with rainbow (Prism upgrade)",
+          "status": "done",
+          "pixellabId": "d14a7acd-5692-40d7-9258-11a2f3e42cd6"
+        },
+        {
+          "key": "icon.funnel",
+          "file": "public/assets/icons/funnel.png",
+          "prompt": "unprompted extra: brass funnel",
+          "status": "done",
+          "pixellabId": "320e9c64-4571-4dc2-b54a-28ca42ad9e73"
+        },
+        {
+          "key": "icon.sprout",
+          "file": "public/assets/icons/sprout.png",
+          "prompt": "unprompted extra: potted sprout (tile levelling)",
+          "status": "done",
+          "pixellabId": "69118bf5-21bf-4dde-8056-1459d3f955c4"
+        },
+        {
+          "key": "icon.thermometer",
+          "file": "public/assets/icons/thermometer.png",
+          "prompt": "unprompted extra: thermometer (M3 temperature)",
+          "status": "done",
+          "pixellabId": "996de031-f127-48de-a9ae-8752b97f4dfd"
+        }
+      ]
+    },
+    {
+      "id": "m1-03-background",
+      "result": "Done on the second prompt. Any prompt that mentions a jar, even as 'no jar', draws one. Not palette-locked (snapping it to the 24 colours turns the wall purple). Alternative take in art/source/desk_alt.png.",
+      "tool": "create_image_pixen",
+      "params": {
+        "width": 320,
+        "height": 288,
+        "colorImage": "a swatch image made from art/palette.json"
+      },
+      "estCost": 1,
+      "fallback": "create_image_pro at 320x288 with anchor-48 as the style image if the pixen result does not match the sprites",
+      "assets": [
+        {
+          "key": "scene.desk",
+          "file": "public/assets/scene/desk.png",
+          "prompt": "cozy study seen straight on, pixel art. Lower third is a warm wooden desk top. Behind it a soft blue-grey wall. A window with a light curtain on the upper right showing a pale sky. A brass desk lamp on the left edge casting warm light. An empty wooden shelf on the wall at upper left. The middle of the desk is left clear and uncluttered where a large jar will be placed. No jar, no people, no text.",
+          "usedPrompt": "interior wall of a cozy study, flat straight-on view, pixel art. A plain soft blue-grey plaster wall fills most of the image. A warm wooden desk top runs straight across the bottom fifth of the image. At the far left edge a brass desk lamp. At the far right edge a tall window with a cream curtain and pale sky. In the upper left corner a small empty wooden wall shelf. The whole centre is empty wall above empty desk. Muted blue-grey, warm brown wood and cream.",
+          "seed": 58,
+          "status": "done",
+          "pixellabId": "4762d2bf-0556-4a7c-9bfa-d9c1642e114b"
+        }
+      ]
+    },
+    {
+      "id": "m1-04-clouds",
+      "result": "Done. create_map_object has no palette option, so exports are snapped to the palette afterwards; originals are in art/source/clouds/. Both thunderheads were redone once. The lit thunderhead is a separate generation with a different silhouette from the unlit one.",
+      "tool": "create_map_object",
+      "params": {
+        "view": "side",
+        "usePalette": true
+      },
+      "estCost": 5,
+      "assets": [
+        {
+          "key": "cloud.rain.s",
+          "file": "public/assets/clouds/rain_s.png",
+          "size": [
+            48,
+            32
+          ],
+          "prompt": "small fluffy white rain cloud with a flat pale blue underside",
+          "status": "done",
+          "pixellabId": "e20722ae-870c-4df7-af37-1fcbf6a1c1bf"
+        },
+        {
+          "key": "cloud.rain.m",
+          "file": "public/assets/clouds/rain_m.png",
+          "size": [
+            64,
+            32
+          ],
+          "prompt": "medium fluffy white rain cloud with a grey-blue underside",
+          "status": "done",
+          "pixellabId": "75045770-0fce-4e9f-b2fc-ff84ece15e96"
+        },
+        {
+          "key": "cloud.rain.l",
+          "file": "public/assets/clouds/rain_l.png",
+          "size": [
+            96,
+            48
+          ],
+          "prompt": "large heavy rain cloud, white top, grey-blue belly",
+          "status": "done",
+          "pixellabId": "1ac258bf-3b82-40ce-acb2-4836c84bb9ea"
+        },
+        {
+          "key": "cloud.thunder",
+          "file": "public/assets/clouds/thunderhead.png",
+          "size": [
+            96,
+            64
+          ],
+          "prompt": "tall dark purple-grey thunderhead with an anvil top, brooding",
+          "status": "done",
+          "pixellabId": "ffd916c2-54b8-4258-ac52-467b51124e5b",
+          "note": "2026-11-27: replaced by a recolour of cloud.thunder.lit (glow and bolt painted out) so the two share one silhouette. The first version is art/source/clouds/thunderhead_v1_unmatched.png."
+        },
+        {
+          "key": "cloud.thunder.lit",
+          "file": "public/assets/clouds/thunderhead_lit.png",
+          "size": [
+            96,
+            64
+          ],
+          "prompt": "tall thunderhead lit from inside by yellow lightning, bright rim, ready to burst",
+          "status": "done",
+          "pixellabId": "fe2e4518-2b40-49b5-a62e-2357808d2c98"
+        }
+      ]
+    },
+    {
+      "id": "m1-05-jar-glass",
+      "tool": "pixelart_workbench",
+      "estCost": 0,
+      "why": "needs an exact 240x200 clear interior and semi-transparent pixels, which generators do not hold to",
+      "assets": [
+        {
+          "key": "jar.back",
+          "file": "public/assets/scene/jar_back.png",
+          "size": [
+            264,
+            272
+          ],
+          "prompt": "glass jar silhouette, faint blue tint at 20% opacity, interior window 240x200",
+          "status": "deferred"
+        },
+        {
+          "key": "jar.front",
+          "file": "public/assets/scene/jar_front.png",
+          "size": [
+            264,
+            272
+          ],
+          "prompt": "jar outline, rim, two vertical highlight streaks, soft reflection at lower right, cork lid on top",
+          "status": "deferred"
+        }
+      ],
+      "note": "Deferred on 2026-11-27: the scene draws the glass in code and it reads well next to the finished art. Draw these only if the art review asks for a hand-made jar. Check JAR in src/config.ts for the real size first."
+    },
+    {
+      "id": "m1-06-animations",
+      "tool": "animate_object",
+      "params": {
+        "mode": "pixminimax"
+      },
+      "estCost": 5,
+      "assets": [
+        {
+          "key": "anim.deskFan.spin",
+          "from": "gadget.deskFan",
+          "frames": 4,
+          "prompt": "fan blades spinning, body still",
+          "file": "public/assets/gadgets/desk_fan_spin.png",
+          "status": "done",
+          "mode": "v3",
+          "pixellabId": "2eb5eed8-1e13-47d0-80a9-44395e7386c8",
+          "made": "a quarter turn in four steps: the still, two generated frames with the dark fill inside the cage removed, and the first of those mirrored"
+        },
+        {
+          "key": "anim.rainChime.swing",
+          "from": "gadget.rainChime",
+          "frames": 4,
+          "prompt": "wind chime sways slightly left then right in a light breeze, small motion, the rods stay straight and keep their shape",
+          "file": "public/assets/gadgets/rain_chime_swing.png",
+          "status": "done",
+          "mode": "pixminimax",
+          "pixellabId": "a7eb4f6f-1663-4d48-a0af-a2cb82728e25",
+          "made": "the still and three sway frames, played there and back"
+        },
+        {
+          "key": "anim.dropper.drip",
+          "from": "gadget.dropper",
+          "frames": 7,
+          "prompt": "a drop swells at the tip and falls",
+          "file": "public/assets/gadgets/dropper_drip.png",
+          "status": "done",
+          "mode": "v3",
+          "pixellabId": "ce0537cc-df8e-49d3-b75f-a8f5e788f684",
+          "made": "empty, three frames of the drop swelling, three of it falling"
+        },
+        {
+          "key": "anim.sunLens.glint",
+          "from": "gadget.sunLens",
+          "frames": 5,
+          "prompt": "a glint of light sweeps across the lens",
+          "file": "public/assets/gadgets/sun_lens_glint.png",
+          "status": "done",
+          "mode": "v3",
+          "pixellabId": "6666ac71-1f46-4d3a-bf50-2fc95a72b764",
+          "made": "the still and four frames of the glint crossing the glass"
+        },
+        {
+          "key": "anim.village.lights",
+          "from": "tile.village",
+          "frames": 4,
+          "prompt": "the warm yellow light in the small windows flickers softly, everything else stays exactly the same and does not move",
+          "file": "public/assets/tiles/village_lights.png",
+          "status": "done",
+          "mode": "pixminimax",
+          "pixellabId": "da4b3432-6564-409f-b0b4-0e722bbc3204",
+          "made": "the shipped tile and three lit frames, cut back to the tile outline and given the same ground treatment as the tile"
+        }
+      ],
+      "actualCost": 7,
+      "note": "Five v3 animations, then pixminimax retries of the chime and the village (the v3 takes bent the rods and reshaped the mushrooms). Strips are one row of frames; playback order and speed are in SPRITE_ANIMS in src/render/sprites.ts. Frames kept and how they were cleaned: art/source/anim."
+    },
+    {
+      "id": "m1-07-vfx",
+      "tool": "vfx_workbench",
+      "estCost": 0,
+      "assets": [
+        {
+          "key": "vfx.rain",
+          "file": "public/assets/vfx/rain.png",
+          "size": [
+            48,
+            48
+          ],
+          "frames": 4,
+          "prompt": "looping slanted rain streaks",
+          "status": "not needed: drawn in code, because it has to follow the sim numbers"
+        },
+        {
+          "key": "vfx.splash",
+          "file": "public/assets/vfx/splash.png",
+          "size": [
+            27,
+            24
+          ],
+          "frames": 9,
+          "prompt": "raindrop splash",
+          "status": "done",
+          "anchor": [
+            13,
+            12
+          ],
+          "fps": 14,
+          "part": "water_splash at size 0.17",
+          "effectId": "9f61afe2-c96e-4be4-9cb3-2ea684406d73"
+        },
+        {
+          "key": "vfx.vapor",
+          "file": "public/assets/vfx/vapor.png",
+          "size": [
+            16,
+            32
+          ],
+          "frames": 6,
+          "prompt": "pale wisp rising and fading",
+          "status": "not needed: drawn in code, because it has to follow the sim numbers"
+        },
+        {
+          "key": "vfx.bolt",
+          "file": "public/assets/vfx/bolt.png",
+          "size": [
+            54,
+            92
+          ],
+          "frames": 11,
+          "prompt": "forked yellow-white lightning strike: creeps down, strikes, fades",
+          "status": "done",
+          "anchor": [
+            31,
+            87
+          ],
+          "fps": 20,
+          "part": "bolt_strike at size 0.62, 2 branches",
+          "effectId": "0ce6eaa5-50a2-4875-ad91-47fbbb80dc40",
+          "made": "frames 0-3 creep down, 4-6 strike, 7-10 fade; the scene mirrors every other bolt"
+        },
+        {
+          "key": "vfx.bloomPop",
+          "file": "public/assets/vfx/bloom_pop.png",
+          "size": [
+            28,
+            31
+          ],
+          "frames": 9,
+          "prompt": "golden petal burst",
+          "status": "done",
+          "anchor": [
+            13,
+            20
+          ],
+          "fps": 15,
+          "part": "collect_pop at size 0.6",
+          "effectId": "6c39e60e-67d8-4bbe-b000-9c475ff26a9f"
+        },
+        {
+          "key": "vfx.sunbeam",
+          "file": "public/assets/vfx/sunbeam.png",
+          "size": [
+            64,
+            128
+          ],
+          "frames": 4,
+          "prompt": "diagonal shaft of warm light with drifting motes",
+          "status": "not needed: drawn in code, because it has to follow the sim numbers"
+        },
+        {
+          "key": "vfx.gust",
+          "file": "public/assets/vfx/gust.png",
+          "size": [
+            58,
+            32
+          ],
+          "frames": 12,
+          "prompt": "wind streaks across the sky, more and brighter with the Gust",
+          "status": "done",
+          "anchor": [
+            30,
+            15
+          ],
+          "fps": 12,
+          "part": "wind_gusts at size 0.5",
+          "effectId": "3a93e744-ab7a-4da1-b0bb-2ba1b1b3aa17"
+        },
+        {
+          "key": "vfx.rainbow",
+          "file": "public/assets/vfx/rainbow.png",
+          "size": [
+            128,
+            64
+          ],
+          "frames": 4,
+          "prompt": "rainbow arc fading in with a shimmer",
+          "status": "not needed: drawn in code, because it has to follow the sim numbers"
+        }
+      ],
+      "note": "Made with vfx_workbench parts (free), exported to My effects on the account, then repacked into one-row strips and snapped to the palette. Sizes and anchors are in VFX in src/render/sprites.ts."
+    },
+    {
+      "id": "m1-08-ui",
+      "tool": "create_ui_asset",
+      "params": {
+        "width": 256,
+        "height": 256,
+        "usePalette": true,
+        "styleImage": "a 64x64 sheet of four shipped gadget sprites",
+        "pieces": "eleven rounded rectangles: panel, inset, two buttons, icon button, row, two tabs, meter, dialog, note"
+      },
+      "estCost": 10,
+      "assets": [
+        {
+          "key": "ui.panel",
+          "file": "public/assets/ui/panel.png",
+          "status": "done",
+          "box": [
+            14,
+            13,
+            129,
+            129
+          ],
+          "slice": 20,
+          "frame": 12,
+          "made": "gap in the top outline filled"
+        },
+        {
+          "key": "ui.dialog",
+          "file": "public/assets/ui/dialog.png",
+          "status": "done",
+          "box": [
+            8,
+            183,
+            121,
+            249
+          ],
+          "slice": 20,
+          "frame": 11
+        },
+        {
+          "key": "ui.button",
+          "file": "public/assets/ui/button.png",
+          "status": "done",
+          "box": [
+            136,
+            72,
+            209,
+            93
+          ],
+          "slice": 6,
+          "frame": 3,
+          "made": "inside made transparent so the stylesheet colours it; edges evened so they stretch"
+        },
+        {
+          "key": "ui.unused",
+          "file": "art/source/ui/kit.png",
+          "status": "on disk, unused",
+          "made": "inset, icon button, row, two tabs, meter and note frames: too thick for the 7px text they would hold"
+        }
+      ],
+      "afterExport": "The whole kit is kept in art/source/ui/kit.png. Three pieces are cut out and used as CSS border images in src/style.css.",
+      "actualCost": 10,
+      "pixellabId": "840a27cd-d745-4d98-ae7b-c0eae58d4202",
+      "prompt": "warm wooden desk-drawer UI frames with small brass corner fittings and dark recessed insets, flat and readable, thin dark outlines, cozy pixel art game UI, every frame empty with no text and no icons"
+    },
+    {
+      "id": "m1-09-audio",
+      "tool": "create_sound_effect",
+      "estCost": 28,
+      "assets": [
+        {
+          "key": "sfx.sweep",
+          "file": "public/assets/audio/sweep.wav",
+          "seconds": 0.8,
+          "prompt": "soft airy whoosh",
+          "status": "not needed",
+          "note": "wind is a synthesised noise bed that follows Gust; a one-shot does not fit"
+        },
+        {
+          "key": "sfx.rain.loop",
+          "file": "public/assets/audio/rain_loop.wav",
+          "seconds": 6,
+          "prompt": "gentle rain on glass, loopable",
+          "status": "in game, unheard",
+          "pixellabId": "86e06390-1669-45b9-a0b5-45b76109bf5c"
+        },
+        {
+          "key": "sfx.bloom",
+          "file": "public/assets/audio/bloom.wav",
+          "seconds": 0.5,
+          "prompt": "tiny bright chime pop",
+          "status": "in game, unheard",
+          "pixellabId": "56a9dfac-46da-4dce-85f6-187d368b1797"
+        },
+        {
+          "key": "sfx.buy",
+          "file": "public/assets/audio/buy.wav",
+          "seconds": 0.6,
+          "prompt": "wooden drawer click with a small brass ding",
+          "status": "in game, unheard",
+          "pixellabId": "5a45bbbe-329f-4d7e-a34f-12caa8bcee30"
+        },
+        {
+          "key": "sfx.denied",
+          "file": "public/assets/audio/denied.wav",
+          "seconds": 0.5,
+          "prompt": "soft dull wooden knock",
+          "status": "in game, unheard",
+          "pixellabId": "9bca200a-1a2c-4e4f-b409-69e84c1cf27a"
+        },
+        {
+          "key": "sfx.thunder",
+          "file": "public/assets/audio/thunder.wav",
+          "seconds": 3,
+          "prompt": "miniature thunder roll, as if inside a glass jar",
+          "status": "in game, unheard",
+          "pixellabId": "149ad4f9-da42-44b5-8ffd-6baf60e7b73a"
+        },
+        {
+          "key": "sfx.boltCatch",
+          "file": "public/assets/audio/bolt_catch.wav",
+          "seconds": 0.6,
+          "prompt": "electric zap with a sparkle",
+          "status": "in game, unheard",
+          "pixellabId": "95d3baeb-8962-4257-94b9-f4f37491ddb7"
+        },
+        {
+          "key": "sfx.deskEvent",
+          "file": "public/assets/audio/desk_event.wav",
+          "seconds": 1,
+          "prompt": "warm rising two-note bell",
+          "status": "in game, unheard",
+          "pixellabId": "b9e20d4c-fc10-4944-99eb-4a78caa956f4"
+        },
+        {
+          "key": "sfx.seal",
+          "file": "public/assets/audio/seal.wav",
+          "seconds": 1.5,
+          "prompt": "cork squeaked and pressed into a glass jar with a satisfying pop",
+          "status": "in game, unheard",
+          "pixellabId": "22db40cf-7594-4ca2-bffc-35561a19aa14"
+        },
+        {
+          "key": "sfx.rainbow",
+          "file": "public/assets/audio/rainbow.wav",
+          "seconds": 1.5,
+          "prompt": "shimmering ascending glissando",
+          "status": "in game, unheard",
+          "pixellabId": "243a1b71-bb42-4bad-82a0-0fed450a6980"
+        },
+        {
+          "key": "music.desk",
+          "file": "public/assets/audio/music_desk.mp3",
+          "tool": "create_music then make_music_loop",
+          "prompt": "cozy slow lo-fi instrumental, soft electric piano, light rain ambience, unhurried, loopable (needs PixelLab Tier 2+)",
+          "status": "in game, unheard",
+          "pixellabId": "cbd0f434-2530-4846-9966-4aae7eabcf0e",
+          "note": "make_music_loop take 2, cut to the loop section plus one second each side; loop points 1.0 s to 108.941 s (MUSIC_LOOP in src/audio/audio.ts)"
+        }
+      ],
+      "note": "Generated 2026-11-27 (9 effects 13 generations, music 10 + loop 4). Originals in art/source/audio. Shipped files are mono, trimmed and levelled by script; nobody has listened to them yet. Deleting a file brings back the built-in synth stand-in.",
+      "actualCost": 27
+    },
+    {
+      "id": "m2-01-stickers-32",
+      "result": "Done on the first run, 2026-11-27, 10 generations. One sheet of 64 named stickers (sheet A) plus six stickers and three better second tries from sheet B. Each sticker is the sprite on a 34 px square with a white edge one pixel wide added by script.",
+      "tool": "create_1_direction_object",
+      "params": {
+        "size": 32,
+        "view": "sidescroller",
+        "usePalette": true,
+        "styleImage": "art/anchors/anchor-32.png"
+      },
+      "estCost": 10,
+      "description": "small collectible sticker picture of one simple object, bold clear shapes, one object centred, cozy pixel art",
+      "assets": [
+        {
+          "key": "sticker.firstDrops",
+          "file": "public/assets/stickers/firstDrops.png",
+          "prompt": "three blue water drops",
+          "status": "in game, not reviewed",
+          "pixellabId": "19a1aefb-cc3c-41c5-9a6c-9093a6384519",
+          "source": "art/source/m2/A/0.png"
+        },
+        {
+          "key": "sticker.greenThumb",
+          "file": "public/assets/stickers/greenThumb.png",
+          "prompt": "green gardening glove giving a thumbs up",
+          "status": "in game, not reviewed",
+          "pixellabId": "ac6f8ddb-33c6-48f4-a53b-9d9856cab2e9",
+          "source": "art/source/m2/A/1.png"
+        },
+        {
+          "key": "sticker.millionPetals",
+          "file": "public/assets/stickers/millionPetals.png",
+          "prompt": "pink flower with many petals",
+          "status": "in game, not reviewed",
+          "pixellabId": "854d1d15-242c-40e8-83b9-b7a291d11015",
+          "source": "art/source/m2/A/2.png"
+        },
+        {
+          "key": "sticker.billionBloom",
+          "file": "public/assets/stickers/billionBloom.png",
+          "prompt": "big golden sunflower in full bloom",
+          "status": "in game, not reviewed",
+          "pixellabId": "f316e06f-4ca6-4a9c-b743-03e30b98a494",
+          "source": "art/source/m2/A/3.png"
+        },
+        {
+          "key": "sticker.overgrown",
+          "file": "public/assets/stickers/overgrown.png",
+          "prompt": "glass jar overflowing with green vines",
+          "status": "in game, not reviewed",
+          "pixellabId": "3e2fdc10-572c-494c-a653-3a9b0f53d343",
+          "source": "art/source/m2/A/4.png"
+        },
+        {
+          "key": "sticker.jungle",
+          "file": "public/assets/stickers/jungle.png",
+          "prompt": "glass jar with a tiny palm tree jungle inside",
+          "status": "in game, not reviewed",
+          "pixellabId": "702af255-fbde-4482-91bb-8196cdbedb7c",
+          "source": "art/source/m2/A/5.png"
+        },
+        {
+          "key": "sticker.fullJar",
+          "file": "public/assets/stickers/fullJar.png",
+          "prompt": "jam jar filled to the top with yellow flowers",
+          "status": "in game, not reviewed",
+          "pixellabId": "83ab9a47-295c-40cb-be8a-f507b6a8844f",
+          "source": "art/source/m2/A/6.png"
+        },
+        {
+          "key": "sticker.jarOfPlenty",
+          "file": "public/assets/stickers/jarOfPlenty.png",
+          "prompt": "jam jar overflowing with flowers and golden coins",
+          "status": "in game, not reviewed",
+          "pixellabId": "abcadb41-19e4-42bb-8630-be9131f3d65c",
+          "source": "art/source/m2/B/60.png"
+        },
+        {
+          "key": "sticker.trickle",
+          "file": "public/assets/stickers/trickle.png",
+          "prompt": "small brass tap with one blue drip",
+          "status": "in game, not reviewed",
+          "pixellabId": "7eb87ba3-d237-4f3d-8e83-61209b95e31d",
+          "source": "art/source/m2/A/8.png"
+        },
+        {
+          "key": "sticker.downpour",
+          "file": "public/assets/stickers/downpour.png",
+          "prompt": "grey rain cloud with heavy rain falling",
+          "status": "in game, not reviewed",
+          "pixellabId": "7d7b1a97-ab68-43bc-99b3-e80ee9dec6e3",
+          "source": "art/source/m2/A/9.png"
+        },
+        {
+          "key": "sticker.monsoon",
+          "file": "public/assets/stickers/monsoon.png",
+          "prompt": "big curling blue wave of water",
+          "status": "in game, not reviewed",
+          "pixellabId": "b7ed09a2-2db4-48e8-a25d-fc794602b896",
+          "source": "art/source/m2/A/10.png"
+        },
+        {
+          "key": "sticker.tinkerer",
+          "file": "public/assets/stickers/tinkerer.png",
+          "prompt": "small brass spanner wrench",
+          "status": "in game, not reviewed",
+          "pixellabId": "27f59925-a6a5-404e-87f3-f1b6c0ea3422",
+          "source": "art/source/m2/A/11.png"
+        },
+        {
+          "key": "sticker.workshop",
+          "file": "public/assets/stickers/workshop.png",
+          "prompt": "a wrench and a hammer crossed",
+          "status": "in game, not reviewed",
+          "pixellabId": "f8f159c9-6487-4ef4-aa33-eb5c89e3c48f",
+          "source": "art/source/m2/A/12.png"
+        },
+        {
+          "key": "sticker.factoryFloor",
+          "file": "public/assets/stickers/factoryFloor.png",
+          "prompt": "small brick factory building with two chimneys",
+          "status": "in game, not reviewed",
+          "pixellabId": "c646ff7d-2ccc-488e-959a-8c8974d9e0a7",
+          "source": "art/source/m2/A/13.png"
+        },
+        {
+          "key": "sticker.clutteredDesk",
+          "file": "public/assets/stickers/clutteredDesk.png",
+          "prompt": "messy pile of brass gears and cogs",
+          "status": "in game, not reviewed",
+          "pixellabId": "fedaa31c-5cd0-4b00-a8e8-b0b7626fbb1e",
+          "source": "art/source/m2/A/14.png"
+        },
+        {
+          "key": "sticker.noRoom",
+          "file": "public/assets/stickers/noRoom.png",
+          "prompt": "glass jar squeezed between tall stacks of brass gadgets",
+          "status": "in game, not reviewed",
+          "pixellabId": "821da5a7-2b3b-4278-9801-1ec27775e78c",
+          "source": "art/source/m2/B/44.png"
+        },
+        {
+          "key": "sticker.roundAndRound",
+          "file": "public/assets/stickers/roundAndRound.png",
+          "prompt": "two curved blue arrows forming a circle",
+          "status": "in game, not reviewed",
+          "pixellabId": "cc5d822e-da69-49fd-9760-e11f0e315636",
+          "source": "art/source/m2/A/16.png"
+        },
+        {
+          "key": "sticker.whirl",
+          "file": "public/assets/stickers/whirl.png",
+          "prompt": "blue whirlpool swirl",
+          "status": "in game, not reviewed",
+          "pixellabId": "1cee2730-f873-448e-af2c-f8ce7aab5c25",
+          "source": "art/source/m2/A/17.png"
+        },
+        {
+          "key": "sticker.blur",
+          "file": "public/assets/stickers/blur.png",
+          "prompt": "paper pinwheel spinning fast",
+          "status": "in game, not reviewed",
+          "pixellabId": "c843452a-4c86-419d-84c6-305bb09f5437",
+          "source": "art/source/m2/A/18.png"
+        },
+        {
+          "key": "sticker.toppedUp",
+          "file": "public/assets/stickers/toppedUp.png",
+          "prompt": "glass measuring beaker half full of blue water",
+          "status": "in game, not reviewed",
+          "pixellabId": "bb027869-f20d-4501-a199-bfe91513fac1",
+          "source": "art/source/m2/A/19.png"
+        },
+        {
+          "key": "sticker.brimming",
+          "file": "public/assets/stickers/brimming.png",
+          "prompt": "glass cup full of water spilling over the brim",
+          "status": "in game, not reviewed",
+          "pixellabId": "3de266e5-8e91-409b-bd6c-f997cfe1c9b9",
+          "source": "art/source/m2/A/20.png"
+        },
+        {
+          "key": "sticker.handsOff",
+          "file": "public/assets/stickers/handsOff.png",
+          "prompt": "little brass wind-up robot holding a shopping bag",
+          "status": "in game, not reviewed",
+          "pixellabId": "7446fd8f-07ba-4bb3-b280-fe2ec910ef25",
+          "source": "art/source/m2/A/21.png"
+        },
+        {
+          "key": "sticker.fullBed",
+          "file": "public/assets/stickers/fullBed.png",
+          "prompt": "wooden planter box with five green sprouts",
+          "status": "in game, not reviewed",
+          "pixellabId": "f90e202c-4b51-4bee-a721-cf80f3f00a74",
+          "source": "art/source/m2/A/22.png"
+        },
+        {
+          "key": "sticker.firstPerk",
+          "file": "public/assets/stickers/firstPerk.png",
+          "prompt": "green sprout with a gold star above it",
+          "status": "in game, not reviewed",
+          "pixellabId": "7f3047e1-06ba-4158-b2fb-c1d63459f4fc",
+          "source": "art/source/m2/A/23.png"
+        },
+        {
+          "key": "sticker.oldGrowth",
+          "file": "public/assets/stickers/oldGrowth.png",
+          "prompt": "big old gnarled tree with a wide green crown",
+          "status": "in game, not reviewed",
+          "pixellabId": "f6888af0-75bd-4e09-aa65-e434537220e8",
+          "source": "art/source/m2/A/24.png"
+        },
+        {
+          "key": "sticker.fiveTens",
+          "file": "public/assets/stickers/fiveTens.png",
+          "prompt": "five gold stars in an arc",
+          "status": "in game, not reviewed",
+          "pixellabId": "3f96cc5b-4a12-44dd-916d-4d87bedce241",
+          "source": "art/source/m2/A/25.png"
+        },
+        {
+          "key": "sticker.mixedBorder",
+          "file": "public/assets/stickers/mixedBorder.png",
+          "prompt": "bouquet of four different coloured flowers",
+          "status": "in game, not reviewed",
+          "pixellabId": "bc23fba4-e839-4e72-96b1-a1d2a294fe1f",
+          "source": "art/source/m2/A/26.png"
+        },
+        {
+          "key": "sticker.oneOfEach",
+          "file": "public/assets/stickers/oneOfEach.png",
+          "prompt": "a red mushroom, a fern and a daisy side by side",
+          "status": "in game, not reviewed",
+          "pixellabId": "4be2b0f4-2a98-4631-9457-1983232d23b5",
+          "source": "art/source/m2/A/27.png"
+        },
+        {
+          "key": "sticker.monoculture",
+          "file": "public/assets/stickers/monoculture.png",
+          "prompt": "three identical red mushrooms in a neat row",
+          "status": "in game, not reviewed",
+          "pixellabId": "87a6c7c9-531e-4ed9-9a47-e659b99b11cf",
+          "source": "art/source/m2/A/28.png"
+        },
+        {
+          "key": "sticker.restlessGardener",
+          "file": "public/assets/stickers/restlessGardener.png",
+          "prompt": "garden trowel stuck in a mound of dirt",
+          "status": "in game, not reviewed",
+          "pixellabId": "5f09ac0c-b1e4-4d21-89da-bdca3615483c",
+          "source": "art/source/m2/A/29.png"
+        },
+        {
+          "key": "sticker.thunderhead",
+          "file": "public/assets/stickers/thunderhead.png",
+          "prompt": "dark storm cloud with one yellow lightning bolt",
+          "status": "in game, not reviewed",
+          "pixellabId": "8c1c19a3-be7f-451d-8181-c608edc658e8",
+          "source": "art/source/m2/A/30.png"
+        },
+        {
+          "key": "sticker.stormChaser",
+          "file": "public/assets/stickers/stormChaser.png",
+          "prompt": "yellow rubber rain boot",
+          "status": "in game, not reviewed",
+          "pixellabId": "2c1bec0a-e09f-479d-9096-d28f145cd664",
+          "source": "art/source/m2/A/31.png"
+        },
+        {
+          "key": "sticker.weatherFront",
+          "file": "public/assets/stickers/weatherFront.png",
+          "prompt": "brass weather vane with an arrow",
+          "status": "in game, not reviewed",
+          "pixellabId": "57b3ff32-fe1f-4d44-b201-49ef450237a4",
+          "source": "art/source/m2/A/32.png"
+        },
+        {
+          "key": "sticker.roughWeather",
+          "file": "public/assets/stickers/roughWeather.png",
+          "prompt": "umbrella blown inside out",
+          "status": "in game, not reviewed",
+          "pixellabId": "d81a7abe-1ff0-47a9-9da4-f7be4ff1cea1",
+          "source": "art/source/m2/A/33.png"
+        },
+        {
+          "key": "sticker.caughtOne",
+          "file": "public/assets/stickers/caughtOne.png",
+          "prompt": "glass jar with a yellow lightning bolt trapped inside",
+          "status": "in game, not reviewed",
+          "pixellabId": "f16461eb-8f70-403c-b8b4-70cbb3ecac5f",
+          "source": "art/source/m2/A/34.png"
+        },
+        {
+          "key": "sticker.lightningHands",
+          "file": "public/assets/stickers/lightningHands.png",
+          "prompt": "yellow rubber glove holding a lightning bolt",
+          "status": "in game, not reviewed",
+          "pixellabId": "a0878ebb-1dd7-4e43-9221-448fe102287e",
+          "source": "art/source/m2/A/35.png"
+        },
+        {
+          "key": "sticker.conductor",
+          "file": "public/assets/stickers/conductor.png",
+          "prompt": "orchestra conductor baton with a trail of sparks",
+          "status": "in game, not reviewed",
+          "pixellabId": "bd9565b5-4ff7-461e-befb-41de836ba982",
+          "source": "art/source/m2/A/36.png"
+        },
+        {
+          "key": "sticker.chainLightning",
+          "file": "public/assets/stickers/chainLightning.png",
+          "prompt": "three chain links glowing yellow with sparks",
+          "status": "in game, not reviewed",
+          "pixellabId": "e95cad4f-6e7b-4785-a066-bcafc8fdd28e",
+          "source": "art/source/m2/A/37.png"
+        },
+        {
+          "key": "sticker.unbroken",
+          "file": "public/assets/stickers/unbroken.png",
+          "prompt": "golden chain forming a closed circle",
+          "status": "in game, not reviewed",
+          "pixellabId": "b139e436-2e03-4fda-a035-ce081b38dc4a",
+          "source": "art/source/m2/A/38.png"
+        },
+        {
+          "key": "sticker.sunshower",
+          "file": "public/assets/stickers/sunshower.png",
+          "prompt": "sun peeking from behind a rain cloud",
+          "status": "in game, not reviewed",
+          "pixellabId": "a1bc7bed-d3ca-46c2-8d07-a5de58c0e7df",
+          "source": "art/source/m2/A/39.png"
+        },
+        {
+          "key": "sticker.rainbowSeason",
+          "file": "public/assets/stickers/rainbowSeason.png",
+          "prompt": "rainbow between two small white clouds",
+          "status": "in game, not reviewed",
+          "pixellabId": "ca9d8f7a-0e19-440c-ac74-ac0f196a1f96",
+          "source": "art/source/m2/A/40.png"
+        },
+        {
+          "key": "sticker.flicker",
+          "file": "public/assets/stickers/flicker.png",
+          "prompt": "light bulb with a zigzag spark inside",
+          "status": "in game, not reviewed",
+          "pixellabId": "bdd0d660-d681-47e7-9f5f-c1a25bc1f415",
+          "source": "art/source/m2/A/41.png"
+        },
+        {
+          "key": "sticker.morningMist",
+          "file": "public/assets/stickers/morningMist.png",
+          "prompt": "sun rising behind a band of white mist",
+          "status": "in game, not reviewed",
+          "pixellabId": "f6ebb725-329a-415f-b30b-29b5a9c4957b",
+          "source": "art/source/m2/B/50.png"
+        },
+        {
+          "key": "sticker.peaSoup",
+          "file": "public/assets/stickers/peaSoup.png",
+          "prompt": "bowl of green pea soup with steam",
+          "status": "in game, not reviewed",
+          "pixellabId": "41a2811b-de40-4eaa-91c0-1ce4b233ee1b",
+          "source": "art/source/m2/A/43.png"
+        },
+        {
+          "key": "sticker.lostTheFerns",
+          "file": "public/assets/stickers/lostTheFerns.png",
+          "prompt": "fern leaves half hidden in thick white fog",
+          "status": "in game, not reviewed",
+          "pixellabId": "96a2b02e-8116-4ffc-8a20-93c29be7b658",
+          "source": "art/source/m2/A/44.png"
+        },
+        {
+          "key": "sticker.patience",
+          "file": "public/assets/stickers/patience.png",
+          "prompt": "small garden snail with a spiral shell",
+          "status": "in game, not reviewed",
+          "pixellabId": "aa314b68-1908-4a8e-9aef-98ef3dae3a40",
+          "source": "art/source/m2/A/45.png"
+        },
+        {
+          "key": "sticker.whatWasThat",
+          "file": "public/assets/stickers/whatWasThat.png",
+          "prompt": "white speech bubble with a yellow question mark",
+          "status": "in game, not reviewed",
+          "pixellabId": "36721cb4-f8bb-42b3-ba13-8ea96937fad4",
+          "source": "art/source/m2/A/46.png"
+        },
+        {
+          "key": "sticker.quickHands",
+          "file": "public/assets/stickers/quickHands.png",
+          "prompt": "white cartoon glove hand reaching to grab",
+          "status": "in game, not reviewed",
+          "pixellabId": "220c8b77-e7b0-42b6-809c-3029e623f059",
+          "source": "art/source/m2/A/47.png"
+        },
+        {
+          "key": "sticker.nothingGetsPast",
+          "file": "public/assets/stickers/nothingGetsPast.png",
+          "prompt": "butterfly net",
+          "status": "in game, not reviewed",
+          "pixellabId": "80afa7f9-f519-4e91-b634-e2ddbf8acc47",
+          "source": "art/source/m2/A/48.png"
+        },
+        {
+          "key": "sticker.seenItAll",
+          "file": "public/assets/stickers/seenItAll.png",
+          "prompt": "round brass spectacles",
+          "status": "in game, not reviewed",
+          "pixellabId": "75c419a4-0f0b-4f24-9195-ed08302d4475",
+          "source": "art/source/m2/A/49.png"
+        },
+        {
+          "key": "sticker.doubleBooked",
+          "file": "public/assets/stickers/doubleBooked.png",
+          "prompt": "two small alarm clocks side by side",
+          "status": "in game, not reviewed",
+          "pixellabId": "e243ef17-359c-4767-807b-d8a17e86b740",
+          "source": "art/source/m2/A/50.png"
+        },
+        {
+          "key": "sticker.busyDesk",
+          "file": "public/assets/stickers/busyDesk.png",
+          "prompt": "stack of papers with a coffee mug on top",
+          "status": "in game, not reviewed",
+          "pixellabId": "a4f0c573-cd9c-4941-a75f-ba270229bfd3",
+          "source": "art/source/m2/A/51.png"
+        },
+        {
+          "key": "sticker.letItPass",
+          "file": "public/assets/stickers/letItPass.png",
+          "prompt": "paper aeroplane gliding away",
+          "status": "in game, not reviewed",
+          "pixellabId": "c39e2392-f903-413a-8617-1b1e3a398c80",
+          "source": "art/source/m2/A/52.png"
+        },
+        {
+          "key": "sticker.sealed",
+          "file": "public/assets/stickers/sealed.png",
+          "prompt": "jam jar with a cork lid and a red wax seal",
+          "status": "in game, not reviewed",
+          "pixellabId": "ce8e0e6b-f5c9-4486-8fb8-db103e79a54e",
+          "source": "art/source/m2/A/53.png"
+        },
+        {
+          "key": "sticker.rowOfJars",
+          "file": "public/assets/stickers/rowOfJars.png",
+          "prompt": "three small jam jars in a row",
+          "status": "in game, not reviewed",
+          "pixellabId": "466ef8e6-4691-4cd1-8509-1aa783226ea8",
+          "source": "art/source/m2/A/54.png"
+        },
+        {
+          "key": "sticker.collector",
+          "file": "public/assets/stickers/collector.png",
+          "prompt": "pyramid stack of six small jars",
+          "status": "in game, not reviewed",
+          "pixellabId": "f43a721a-ef35-454f-9630-185d61fb00af",
+          "source": "art/source/m2/A/55.png"
+        },
+        {
+          "key": "sticker.quickTurn",
+          "file": "public/assets/stickers/quickTurn.png",
+          "prompt": "brass stopwatch",
+          "status": "in game, not reviewed",
+          "pixellabId": "32cc05b9-bc73-49e7-a6f4-2a58d499d9a1",
+          "source": "art/source/m2/A/56.png"
+        },
+        {
+          "key": "sticker.corked",
+          "file": "public/assets/stickers/corked.png",
+          "prompt": "single wine cork",
+          "status": "in game, not reviewed",
+          "pixellabId": "0a7a57a4-e9e9-480a-bd04-56928d5d22cd",
+          "source": "art/source/m2/A/57.png"
+        },
+        {
+          "key": "sticker.corkBoard",
+          "file": "public/assets/stickers/corkBoard.png",
+          "prompt": "cork notice board with pinned paper notes",
+          "status": "in game, not reviewed",
+          "pixellabId": "d592d7e4-6408-4ffc-bfc9-e265567d8d47",
+          "source": "art/source/m2/A/58.png"
+        },
+        {
+          "key": "sticker.corkForest",
+          "file": "public/assets/stickers/corkForest.png",
+          "prompt": "three corks with tiny green leaves sprouting like trees",
+          "status": "in game, not reviewed",
+          "pixellabId": "03fdd4a0-df66-4d57-a8f6-cebd89255c08",
+          "source": "art/source/m2/A/59.png"
+        },
+        {
+          "key": "sticker.fullShelf",
+          "file": "public/assets/stickers/fullShelf.png",
+          "prompt": "wooden shelf full of small jars",
+          "status": "in game, not reviewed",
+          "pixellabId": "ae201c6a-6a90-4c0a-a63f-52fcb77e12f9",
+          "source": "art/source/m2/A/60.png"
+        },
+        {
+          "key": "sticker.silverLid",
+          "file": "public/assets/stickers/silverLid.png",
+          "prompt": "shiny silver metal jar lid",
+          "status": "in game, not reviewed",
+          "pixellabId": "6b4e818c-e34d-4163-bcc3-0de19dcecd0c",
+          "source": "art/source/m2/A/61.png"
+        },
+        {
+          "key": "sticker.goldLid",
+          "file": "public/assets/stickers/goldLid.png",
+          "prompt": "gold metal jar lid with a sparkle",
+          "status": "in game, not reviewed",
+          "pixellabId": "cbf46356-6cc5-484c-a681-e935c63e1517",
+          "source": "art/source/m2/A/62.png"
+        },
+        {
+          "key": "sticker.polishedShelf",
+          "file": "public/assets/stickers/polishedShelf.png",
+          "prompt": "folded yellow polishing cloth with sparkles",
+          "status": "in game, not reviewed",
+          "pixellabId": "27d48386-7b2a-4fd0-b59a-c04858b4f40a",
+          "source": "art/source/m2/A/63.png"
+        },
+        {
+          "key": "sticker.apprentice",
+          "file": "public/assets/stickers/apprentice.png",
+          "prompt": "wooden mallet",
+          "status": "in game, not reviewed",
+          "pixellabId": "7a57547e-9db1-45ee-89df-4400387c8286",
+          "source": "art/source/m2/B/0.png"
+        },
+        {
+          "key": "sticker.journeyman",
+          "file": "public/assets/stickers/journeyman.png",
+          "prompt": "leather tool belt with tools in its pockets",
+          "status": "in game, not reviewed",
+          "pixellabId": "42da7896-cb30-4ea4-b1f9-3940d4bacbb0",
+          "source": "art/source/m2/B/1.png"
+        },
+        {
+          "key": "sticker.benchMaster",
+          "file": "public/assets/stickers/benchMaster.png",
+          "prompt": "wooden workbench with a vice and a gold star above",
+          "status": "in game, not reviewed",
+          "pixellabId": "b1ace51b-18f3-43ce-9c94-2145788acc36",
+          "source": "art/source/m2/B/2.png"
+        },
+        {
+          "key": "sticker.anHour",
+          "file": "public/assets/stickers/anHour.png",
+          "prompt": "round wall clock",
+          "status": "in game, not reviewed",
+          "pixellabId": "02831903-f296-4380-b0ac-231385656708",
+          "source": "art/source/m2/B/3.png"
+        },
+        {
+          "key": "sticker.regular",
+          "file": "public/assets/stickers/regular.png",
+          "prompt": "steaming coffee mug",
+          "status": "in game, not reviewed",
+          "pixellabId": "50db7f09-15b8-4b9e-90fa-9f62653a9110",
+          "source": "art/source/m2/B/4.png"
+        },
+        {
+          "key": "sticker.ranWithoutMe",
+          "file": "public/assets/stickers/ranWithoutMe.png",
+          "prompt": "pillow with a crescent moon above it",
+          "status": "in game, not reviewed",
+          "pixellabId": "26f62798-a012-4732-ad9d-340277fca1be",
+          "source": "art/source/m2/B/5.png"
+        }
+      ]
+    },
+    {
+      "id": "m2-02-workbench-desk-32",
+      "result": "Done on the first run, 2026-11-27, 10 generations. 25 Workbench icons, four desk events, the Cold Saucer and three Shelf jars (sheet B). The other 25 slots held second tries at the hardest stickers: four were used and the rest are kept in art/source/m2/B as spares for later sticker sets.",
+      "tool": "create_1_direction_object",
+      "params": {
+        "size": 32,
+        "view": "sidescroller",
+        "usePalette": true,
+        "styleImage": "art/anchors/anchor-32.png"
+      },
+      "estCost": 10,
+      "description": "small desk object or simple game icon, brass, copper, glass and wood, one clear object centred, cozy pixel art",
+      "assets": [
+        {
+          "key": "workbench.polishedGlass",
+          "file": "public/assets/workbench/polishedGlass.png",
+          "prompt": "sparkling clean glass jar with shine stars",
+          "status": "in game, not reviewed",
+          "pixellabId": "72977c24-48c6-4ce3-8fbe-5673327c7f26",
+          "source": "art/source/m2/B/6.png"
+        },
+        {
+          "key": "workbench.starterKit",
+          "file": "public/assets/workbench/starterKit.png",
+          "prompt": "small open wooden toolbox with tools inside",
+          "status": "in game, not reviewed",
+          "pixellabId": "b0b5e4ae-dc99-4791-a54c-8a332848061a",
+          "source": "art/source/m2/B/7.png"
+        },
+        {
+          "key": "workbench.nightLight",
+          "file": "public/assets/workbench/nightLight.png",
+          "prompt": "small glowing crescent moon night light lamp",
+          "status": "in game, not reviewed",
+          "pixellabId": "00aacb69-2fe8-4ebc-a618-e34f7ab34e3d",
+          "source": "art/source/m2/B/8.png"
+        },
+        {
+          "key": "workbench.windUpFan",
+          "file": "public/assets/workbench/windUpFan.png",
+          "prompt": "small desk fan with a big wind-up key on its back",
+          "status": "in game, not reviewed",
+          "pixellabId": "892ca861-884e-45be-9cac-ab66e61ab53d",
+          "source": "art/source/m2/B/9.png"
+        },
+        {
+          "key": "workbench.bulkOrder",
+          "file": "public/assets/workbench/bulkOrder.png",
+          "prompt": "stack of three wooden crates tied with string",
+          "status": "in game, not reviewed",
+          "pixellabId": "b4c5847c-2053-46ec-8dac-31fd339d8f38",
+          "source": "art/source/m2/B/10.png"
+        },
+        {
+          "key": "workbench.biggerJar1",
+          "file": "public/assets/workbench/biggerJar1.png",
+          "prompt": "large wide glass jar standing next to a tiny jar",
+          "status": "in game, not reviewed",
+          "pixellabId": "283b2739-3f1d-43da-b84e-3e571e50da1a",
+          "source": "art/source/m2/B/11.png"
+        },
+        {
+          "key": "workbench.weatherCock",
+          "file": "public/assets/workbench/weatherCock.png",
+          "prompt": "brass rooster weather vane",
+          "status": "in game, not reviewed",
+          "pixellabId": "3c5f6574-b905-44b1-89c8-9877c603adb6",
+          "source": "art/source/m2/B/12.png"
+        },
+        {
+          "key": "workbench.deepDropper",
+          "file": "public/assets/workbench/deepDropper.png",
+          "prompt": "long glass pipette dropper with a big blue drop",
+          "status": "in game, not reviewed",
+          "pixellabId": "e022d093-64e0-4f87-bbf1-bbf79f0edfe3",
+          "source": "art/source/m2/B/13.png"
+        },
+        {
+          "key": "workbench.standingOrder",
+          "file": "public/assets/workbench/standingOrder.png",
+          "prompt": "clipboard with a checklist and a green tick",
+          "status": "in game, not reviewed",
+          "pixellabId": "bef144c6-570d-4edb-a7a2-19409e7b942b",
+          "source": "art/source/m2/B/14.png"
+        },
+        {
+          "key": "workbench.tradeWinds",
+          "file": "public/assets/workbench/tradeWinds.png",
+          "prompt": "three curling blue wind streams",
+          "status": "in game, not reviewed",
+          "pixellabId": "af7ffa45-cc70-421b-97e3-eee3ea4bf1e2",
+          "source": "art/source/m2/B/15.png"
+        },
+        {
+          "key": "workbench.biggerJar2",
+          "file": "public/assets/workbench/biggerJar2.png",
+          "prompt": "big round green glass demijohn bottle in a wicker basket",
+          "status": "in game, not reviewed",
+          "pixellabId": "4c5eb83b-8ff3-415c-b4af-390d1dd78fe5",
+          "source": "art/source/m2/B/16.png"
+        },
+        {
+          "key": "workbench.bottledLightning",
+          "file": "public/assets/workbench/bottledLightning.png",
+          "prompt": "corked glass bottle with a lightning bolt inside",
+          "status": "in game, not reviewed",
+          "pixellabId": "155df9b8-34de-4aa2-aef5-86abfdc99e83",
+          "source": "art/source/m2/B/17.png"
+        },
+        {
+          "key": "workbench.quickCharge",
+          "file": "public/assets/workbench/quickCharge.png",
+          "prompt": "battery with a yellow lightning symbol",
+          "status": "in game, not reviewed",
+          "pixellabId": "bec4675f-c0b4-494f-808d-449f5836fe73",
+          "source": "art/source/m2/B/18.png"
+        },
+        {
+          "key": "workbench.copperRod",
+          "file": "public/assets/workbench/copperRod.png",
+          "prompt": "copper lightning rod crackling with many sparks",
+          "status": "in game, not reviewed",
+          "pixellabId": "20a74c6f-d24d-41b6-bae7-8d8d5d5d4d3c",
+          "source": "art/source/m2/B/42.png"
+        },
+        {
+          "key": "workbench.longStorm",
+          "file": "public/assets/workbench/longStorm.png",
+          "prompt": "long wide dark storm cloud with rain",
+          "status": "in game, not reviewed",
+          "pixellabId": "62ebe10d-9211-4db5-a45f-33a04141bb88",
+          "source": "art/source/m2/B/20.png"
+        },
+        {
+          "key": "workbench.forkLightning",
+          "file": "public/assets/workbench/forkLightning.png",
+          "prompt": "forked lightning bolt splitting into three",
+          "status": "in game, not reviewed",
+          "pixellabId": "e15c2dda-a418-4790-90f7-ab2750797063",
+          "source": "art/source/m2/B/21.png"
+        },
+        {
+          "key": "workbench.chainCombo",
+          "file": "public/assets/workbench/chainCombo.png",
+          "prompt": "lightning bolt wrapped in a chain",
+          "status": "in game, not reviewed",
+          "pixellabId": "c2268232-45a1-489e-be25-d8eec07c6919",
+          "source": "art/source/m2/B/22.png"
+        },
+        {
+          "key": "workbench.staticCharge",
+          "file": "public/assets/workbench/staticCharge.png",
+          "prompt": "glass ball crackling with purple and yellow static sparks",
+          "status": "in game, not reviewed",
+          "pixellabId": "93fb7b93-93ae-45e5-bcf8-80b19d1e90c7",
+          "source": "art/source/m2/B/23.png"
+        },
+        {
+          "key": "workbench.cuttings",
+          "file": "public/assets/workbench/cuttings.png",
+          "prompt": "plant cutting with roots in a small glass of water",
+          "status": "in game, not reviewed",
+          "pixellabId": "54672e97-f2b6-4548-b1da-9a61bb287249",
+          "source": "art/source/m2/B/24.png"
+        },
+        {
+          "key": "workbench.seedPacket",
+          "file": "public/assets/workbench/seedPacket.png",
+          "prompt": "paper seed packet with a flower drawn on it",
+          "status": "in game, not reviewed",
+          "pixellabId": "911128c1-242d-4b83-8ec7-682d7049f947",
+          "source": "art/source/m2/B/25.png"
+        },
+        {
+          "key": "workbench.heirloomSeeds",
+          "file": "public/assets/workbench/heirloomSeeds.png",
+          "prompt": "small cloth pouch of seeds tied with a ribbon",
+          "status": "in game, not reviewed",
+          "pixellabId": "97ae9417-bcb6-4894-9ace-d6343aca45fa",
+          "source": "art/source/m2/B/26.png"
+        },
+        {
+          "key": "workbench.wideEaves",
+          "file": "public/assets/workbench/wideEaves.png",
+          "prompt": "little mushroom house with a very wide roof",
+          "status": "in game, not reviewed",
+          "pixellabId": "db43e459-0897-48a3-800a-38c5c96fd032",
+          "source": "art/source/m2/B/27.png"
+        },
+        {
+          "key": "workbench.deepRoots",
+          "file": "public/assets/workbench/deepRoots.png",
+          "prompt": "green sprout with long roots reaching down into soil",
+          "status": "in game, not reviewed",
+          "pixellabId": "32e6d818-ffde-44fd-90da-38841a5ee00e",
+          "source": "art/source/m2/B/28.png"
+        },
+        {
+          "key": "workbench.greenhouseGlass",
+          "file": "public/assets/workbench/greenhouseGlass.png",
+          "prompt": "tiny glass greenhouse with plants inside",
+          "status": "in game, not reviewed",
+          "pixellabId": "464a34bb-759a-4666-b751-ea176a34c8e8",
+          "source": "art/source/m2/B/29.png"
+        },
+        {
+          "key": "workbench.lidPolish",
+          "file": "public/assets/workbench/lidPolish.png",
+          "prompt": "round tin of polish wax with a cloth",
+          "status": "in game, not reviewed",
+          "pixellabId": "d17cf373-18fd-4e54-9a07-37afadd0ab95",
+          "source": "art/source/m2/B/30.png"
+        },
+        {
+          "key": "icon.moth",
+          "file": "public/assets/icons/moth.png",
+          "prompt": "pale brown moth with open wings seen from above",
+          "status": "in game, not reviewed",
+          "pixellabId": "07943c99-70da-45d1-9c6d-c03e4ef935b1",
+          "source": "art/source/m2/B/31.png"
+        },
+        {
+          "key": "icon.kettle",
+          "file": "public/assets/icons/kettle.png",
+          "prompt": "copper kettle with steam puffing from the spout",
+          "status": "in game, not reviewed",
+          "pixellabId": "dc712d59-f3ab-4f65-b3eb-5f324c03b00f",
+          "source": "art/source/m2/B/32.png"
+        },
+        {
+          "key": "icon.lamp",
+          "file": "public/assets/icons/lamp.png",
+          "prompt": "green desk lamp with a flickering yellow bulb and a spark",
+          "status": "in game, not reviewed",
+          "pixellabId": "23ba037b-f642-40b5-b048-c49fd9cb678a",
+          "source": "art/source/m2/B/33.png"
+        },
+        {
+          "key": "icon.cat",
+          "file": "public/assets/icons/cat.png",
+          "prompt": "orange cat paw reaching in from the side with pink toe beans",
+          "status": "in game, not reviewed",
+          "pixellabId": "ab3bd0be-83f1-4fd1-986f-7e9b86b6af71",
+          "source": "art/source/m2/B/34.png"
+        },
+        {
+          "key": "prop.coldSaucer",
+          "file": "public/assets/props/cold_saucer.png",
+          "prompt": "white china saucer piled with ice cubes and cold mist",
+          "status": "in game, not reviewed",
+          "pixellabId": "c6566bff-2184-49ae-9d77-5874be33de96",
+          "source": "art/source/m2/B/35.png"
+        },
+        {
+          "key": "shelf.jar.bronze",
+          "file": "public/assets/shelf/jar_bronze.png",
+          "prompt": "small jam jar with moss inside and a bronze metal lid",
+          "status": "in game, not reviewed",
+          "pixellabId": "b2055e07-29f9-4ced-9668-a691cecc0d30",
+          "source": "art/source/m2/B/36.png"
+        },
+        {
+          "key": "shelf.jar.silver",
+          "file": "public/assets/shelf/jar_silver.png",
+          "prompt": "small jam jar with moss inside and a shiny silver metal lid",
+          "status": "in game, not reviewed",
+          "pixellabId": "08f85ba9-5533-4443-b4d2-5e91d81ed266",
+          "source": "art/source/m2/B/37.png"
+        },
+        {
+          "key": "shelf.jar.gold",
+          "file": "public/assets/shelf/jar_gold.png",
+          "prompt": "small jam jar with moss inside and a gold metal lid with a sparkle",
+          "status": "in game, not reviewed",
+          "pixellabId": "90453910-50ef-4726-82f0-e24d42a9c504",
+          "source": "art/source/m2/B/38.png"
+        }
+      ]
+    }
+  ]
+}

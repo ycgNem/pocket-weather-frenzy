@@ -1,0 +1,966 @@
+:root {
+  --ink: #1f1a2b;
+  --ink-soft: #3a3350;
+  --wood-dark: #4a2f27;
+  --wood: #7a4a32;
+  --wood-light: #b0764a;
+  --sand: #d9a877;
+  --paper: #fff3d1;
+  --paper-dim: #f2d59b;
+  --bloom: #f4c13a;
+  --water: #4f9bc4;
+  --water-deep: #2f5d8a;
+  --glass: #e3f6f5;
+  --green: #7fc65a;
+  --storm: #77779a;
+  --pink: #d9456b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--ink);
+  overflow: hidden;
+}
+
+#app {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* The whole game is laid out at 640x360 and scaled by a whole number in main.ts. */
+.frame {
+  position: relative;
+  display: flex;
+  flex: none;
+  transform-origin: center;
+  font: 7px/1.3 Verdana, Geneva, sans-serif;
+  color: var(--paper);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Frames from the PixelLab UI kit ----------
+   Each frame is a border image. The layout border is thinner than the picture, so the picture
+   also covers part of the padding: the panel frame reaches 12px in from the edge, the dialog
+   frame 11px. Sizes are in art/manifest.json, batch m1-08. */
+
+.panel,
+.dialog,
+.btn,
+.row {
+  border-style: solid;
+  border-color: transparent;
+  border-image-repeat: round;
+  image-rendering: pixelated;
+}
+
+.panel {
+  border-width: 6px;
+  border-image-source: url('/assets/ui/panel.png');
+  border-image-slice: 20;
+  border-image-width: 20px;
+}
+
+.dialog {
+  border-width: 6px;
+  border-image-source: url('/assets/ui/dialog.png');
+  border-image-slice: 20;
+  border-image-width: 20px;
+}
+
+.btn,
+.row {
+  border-width: 3px;
+  border-image-source: url('/assets/ui/button.png');
+  border-image-slice: 6;
+  border-image-width: 6px;
+  border-image-repeat: stretch;
+  border-radius: 3px;
+}
+
+/* ---------- Panels ---------- */
+
+.panel {
+  flex: none;
+  height: 100%;
+  padding: 8px;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.section-title {
+  color: var(--bloom);
+  font-weight: bold;
+}
+
+.line {
+  white-space: pre-line;
+}
+
+.dim {
+  color: var(--paper-dim);
+  opacity: 0.85;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 3px;
+  background: var(--wood-dark);
+  border-radius: 2px;
+}
+
+/* Name on the left, what it is doing on the right. */
+.box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+}
+.box-status {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meter-pair {
+  display: flex;
+  gap: 2px;
+}
+.meter-pair .meter {
+  flex: 1;
+}
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.slider-row .line {
+  flex: none;
+  width: 38%;
+  white-space: nowrap;
+}
+.slider-row .slider {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.heat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.heat-row {
+  display: flex;
+  gap: 3px;
+  white-space: nowrap;
+}
+.heat-name {
+  flex: none;
+  width: 25%;
+}
+.heat-step {
+  flex: none;
+  width: 19%;
+}
+.heat-step[data-step='-2'] {
+  color: var(--glass);
+}
+.heat-step[data-step='-1'] {
+  color: var(--water);
+}
+.heat-step[data-step='1'] {
+  color: var(--bloom);
+}
+.heat-step[data-step='2'] {
+  color: var(--pink);
+}
+.heat-effect {
+  flex: 1;
+  min-width: 0;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.heat-moves {
+  display: flex;
+  gap: 2px;
+}
+.heat-moves .btn {
+  flex: 1;
+}
+
+.meter {
+  position: relative;
+  height: 4px;
+  background: var(--ink);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0;
+  background: var(--water);
+}
+
+.meter.gust .meter-fill {
+  background: var(--glass);
+}
+.meter.thunder .meter-fill {
+  background: var(--storm);
+}
+.meter.fog .meter-fill {
+  background: var(--glass);
+}
+.meter.charge .meter-fill,
+.meter.cork .meter-fill {
+  background: var(--bloom);
+}
+
+.meter-mark {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: var(--pink);
+}
+
+/* ---------- Lap and cycle read-out ---------- */
+
+.lapbar {
+  display: flex;
+  height: 6px;
+  background: var(--ink);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.lapseg {
+  flex: 1 1 0;
+  min-width: 1px;
+}
+
+.flow-evaporate.lapseg,
+.flow-evaporate .meter-fill {
+  background: var(--bloom);
+}
+.flow-condense.lapseg,
+.flow-condense .meter-fill {
+  background: var(--glass);
+}
+.flow-rain.lapseg,
+.flow-rain .meter-fill {
+  background: var(--water);
+}
+.flow-collect.lapseg,
+.flow-collect .meter-fill {
+  background: var(--sand);
+}
+.flow-transpire.lapseg,
+.flow-transpire .meter-fill {
+  background: var(--green);
+}
+
+.cycle {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cycle-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 2px 3px;
+  text-align: left;
+  background: var(--wood-dark);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.cycle-row.is-slowest {
+  border-color: var(--bloom);
+}
+
+.cycle-head {
+  display: flex;
+  gap: 3px;
+  align-items: baseline;
+}
+
+.cycle-label {
+  flex: 1;
+}
+
+.cycle-tag {
+  color: var(--ink);
+  background: var(--bloom);
+  padding: 0 2px;
+  font-size: 5px;
+  font-weight: bold;
+  border-radius: 1px;
+}
+
+/* ---------- Buttons and rows ---------- */
+
+.btn {
+  padding: 0 2px;
+  background: var(--wood-light);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.btn.primary {
+  background: var(--bloom);
+  color: var(--ink);
+  font-weight: bold;
+}
+
+.btn.small {
+  padding: 0 1px;
+  font-size: 6px;
+}
+
+.is-disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+/* The seven buttons take two rows inside the frame. Stretching them makes each row end flush. */
+.footer .btn {
+  flex: 1 0 auto;
+}
+
+.slider {
+  width: 100%;
+  height: 8px;
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  gap: 1px;
+}
+
+.tab {
+  flex: 1;
+  padding: 2px 0;
+  background: var(--wood-dark);
+  border: 1px solid var(--wood-dark);
+  border-bottom: none;
+  border-radius: 2px 2px 0 0;
+  cursor: pointer;
+  font-size: 6px;
+}
+
+.tab.is-active {
+  background: var(--wood-light);
+  color: var(--ink);
+  font-weight: bold;
+}
+
+.tab.has-news:not(.is-active) {
+  color: var(--bloom);
+}
+
+.tab-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--wood-light) var(--wood-dark);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  padding: 0 2px;
+  text-align: left;
+  background: var(--wood-light);
+  cursor: pointer;
+}
+
+.row:hover:not(.is-disabled),
+.row:focus-visible {
+  background: var(--sand);
+  color: var(--ink);
+  outline: none;
+}
+
+.row.is-on {
+  background: var(--wood-dark);
+  opacity: 0.8;
+}
+
+.row-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-weight: bold;
+}
+
+.row-sub {
+  color: var(--paper);
+  opacity: 0.9;
+}
+
+.row:hover:not(.is-disabled) .row-sub {
+  color: var(--ink);
+}
+
+.row.flash {
+  animation: flash 0.9s ease-out;
+}
+
+@keyframes flash {
+  from {
+    box-shadow: 0 0 0 2px var(--bloom);
+  }
+  to {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.slot-picker {
+  display: flex;
+  gap: 2px;
+}
+
+.slot-btn {
+  flex: 1;
+  padding: 2px 0;
+  background: var(--wood-dark);
+  border: 1px solid var(--wood-dark);
+  border-radius: 2px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.slot-btn.is-active {
+  border-color: var(--bloom);
+  color: var(--bloom);
+}
+
+.slot-btn.is-locked {
+  opacity: 0.5;
+}
+
+.detail,
+.info {
+  white-space: pre-line;
+  padding: 3px;
+  background: var(--wood-dark);
+  border-radius: 2px;
+}
+
+.info {
+  flex: none;
+  min-height: 58px;
+  color: var(--paper);
+  border: 1px solid var(--ink);
+}
+
+/* ---------- Centre column ---------- */
+
+.centre {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink-soft);
+}
+
+.topbar {
+  position: relative;
+  height: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.bloom {
+  font-size: 13px;
+  line-height: 1.1;
+  font-weight: bold;
+  color: var(--bloom);
+}
+
+.bloom-rate {
+  color: var(--paper);
+}
+
+.storm-banner {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  padding: 1px 4px;
+  background: var(--bloom);
+  color: var(--ink);
+  font-weight: bold;
+  border-radius: 2px;
+}
+
+.effects-banner {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  z-index: 2;
+  padding: 1px 4px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 2px;
+  line-height: 9px;
+  pointer-events: none;
+}
+
+.scene {
+  display: block;
+  width: 320px;
+  height: 288px;
+  image-rendering: pixelated;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.bottombar {
+  height: 40px;
+  padding: 3px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gust-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.gust-row .meter {
+  flex: 1;
+  height: 5px;
+}
+
+.gust-value {
+  width: 22px;
+  text-align: right;
+}
+
+.hint {
+  color: var(--paper);
+}
+
+.hint.is-toast {
+  color: var(--bloom);
+  font-weight: bold;
+}
+
+/* ---------- Dialog ---------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(31, 26, 43, 0.7);
+  z-index: 10;
+}
+
+.dialog {
+  width: 240px;
+  padding: 8px;
+  background: var(--ink-soft);
+}
+
+.dialog-title {
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--bloom);
+  margin-bottom: 4px;
+}
+
+.dialog-line {
+  margin: 0 0 4px;
+}
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.save-text {
+  width: 100%;
+  height: 60px;
+  resize: none;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--wood-dark);
+  font: 6px/1.2 monospace;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ---------- Numbers: statistics and the breakdown ---------- */
+
+.dialog.is-wide {
+  width: 300px;
+}
+
+.page-holder {
+  margin-top: 3px;
+}
+
+.page {
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 3px;
+}
+
+.page-title {
+  margin: 5px 0 1px;
+  color: var(--bloom);
+  font-weight: bold;
+}
+
+.page-title:first-child {
+  margin-top: 0;
+}
+
+.page-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.page-value {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.page-sub,
+.page-note {
+  color: var(--paper-dim);
+}
+
+.page-sub {
+  padding-left: 8px;
+}
+
+.page-note {
+  margin-top: 2px;
+}
+
+/* ---------- Sticker sheet ---------- */
+
+/* Fourteen across at the size the stickers are drawn, so a sticker's pixels match the scene's. */
+.dialog.is-sheet {
+  width: 530px;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(14, 34px);
+  gap: 3px 2px;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+/* The line under a sticker is its set's colour. */
+.sticker {
+  position: relative;
+  width: 34px;
+  height: 37px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--set, var(--ink));
+  border-radius: 0;
+  background: rgba(31, 26, 43, 0.35);
+  color: var(--paper-dim);
+  font: inherit;
+  font-size: 10px;
+  line-height: 34px;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* Until a sticker's picture has loaded it is a square in its set's colour with its first letter. */
+.sticker.is-stuck:not(.has-art) {
+  background: var(--set, var(--ink));
+  color: var(--ink);
+  font-weight: bold;
+}
+
+.sticker.has-art {
+  color: transparent;
+}
+
+.sticker-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* One still to earn: only its shape. */
+.sticker-art.is-outline {
+  filter: brightness(0);
+  opacity: 0.45;
+}
+
+.sticker.is-picked {
+  outline: 1px solid var(--paper);
+  outline-offset: 0;
+}
+
+.sticker-detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 68px;
+}
+
+.sticker-big {
+  position: relative;
+  flex: none;
+  width: 68px;
+  height: 68px;
+}
+
+.sticker-big .sticker-art {
+  width: 68px;
+  height: 68px;
+}
+
+/* ---------- The Shelf and the Workbench ---------- */
+
+.dialog.is-tree {
+  width: 384px;
+}
+
+.shelf-strip {
+  display: flex;
+  gap: 2px;
+  min-height: 30px;
+  padding: 0 2px;
+  border-bottom: 3px solid var(--wood-light);
+}
+
+/* The jar's picture is 32 px with air round it. The cell shows the jar and trims the air. */
+.shelf-jar {
+  position: relative;
+  width: 22px;
+  height: 29px;
+  overflow: hidden;
+}
+
+.shelf-jar-art {
+  position: absolute;
+  left: -5px;
+  top: -2px;
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+
+.bench-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 5px 0;
+}
+
+.bench-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bench-name {
+  width: 30px;
+  white-space: pre-line;
+  color: var(--paper-dim);
+}
+
+.bench-node {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper-dim);
+  font: inherit;
+  font-size: 10px;
+  line-height: 32px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.bench-node.has-art {
+  color: transparent;
+}
+
+/* A chain's nodes are joined, because each needs the one before it. */
+.bench-row.is-chain .bench-node + .bench-node::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 14px;
+  width: 6px;
+  height: 2px;
+  background: var(--wood-light);
+}
+
+.bench-art {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.bench-node.is-owned {
+  border-color: var(--bloom);
+  background: var(--wood-dark);
+}
+
+.bench-node.is-open {
+  border-color: var(--paper);
+}
+
+.bench-node.is-next {
+  border-color: var(--wood-light);
+}
+
+.bench-node.is-next .bench-art {
+  opacity: 0.75;
+}
+
+/* One whose turn has not come: a grey shape, enough to guess at. */
+.bench-node.is-locked {
+  background: var(--ink-soft);
+}
+
+.bench-node.is-locked .bench-art {
+  filter: grayscale(1) brightness(0.45);
+  opacity: 0.55;
+}
+
+.bench-node.is-picked {
+  outline: 1px solid var(--paper);
+  outline-offset: 1px;
+}
+
+.bench-detail {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+
+/* ---------- The jar on the Seal dialog ---------- */
+
+.seal-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.seal-jar {
+  display: flex;
+  justify-content: center;
+  min-height: 32px;
+}
+
+.biome-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.biome-row .btn.is-picked {
+  background: var(--bloom);
+  color: var(--ink);
+  font-weight: bold;
+}
+
+.biome-row .btn:not(.is-picked) {
+  opacity: 0.6;
+}
+
+.biome-blurb {
+  min-height: 3em;
+}
+
+.seal-jar-art {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+
+/* ---------- Settings dialog ---------- */
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings .btn {
+  text-align: left;
+}

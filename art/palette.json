@@ -1,0 +1,22 @@
+{
+  "name": "Jam Jar 24",
+  "status": "first pass, lock after style anchors are approved",
+  "groups": {
+    "ink": ["#1f1a2b", "#3a3350"],
+    "water": ["#2f5d8a", "#4f9bc4", "#9fd8e6", "#e3f6f5"],
+    "green": ["#23533f", "#3f8f4f", "#7fc65a", "#c9e88b"],
+    "earth": ["#4a2f27", "#7a4a32", "#b0764a", "#d9a877"],
+    "light": ["#f2d59b", "#fff3d1"],
+    "storm": ["#4a4a68", "#77779a", "#b4b4cc"],
+    "accent": ["#f4c13a", "#f07f3c", "#d9456b", "#f5a3b7", "#ffffff"]
+  },
+  "colors": [
+    "#1f1a2b", "#3a3350",
+    "#2f5d8a", "#4f9bc4", "#9fd8e6", "#e3f6f5",
+    "#23533f", "#3f8f4f", "#7fc65a", "#c9e88b",
+    "#4a2f27", "#7a4a32", "#b0764a", "#d9a877",
+    "#f2d59b", "#fff3d1",
+    "#4a4a68", "#77779a", "#b4b4cc",
+    "#f4c13a", "#f07f3c", "#d9456b", "#f5a3b7", "#ffffff"
+  ]
+}
