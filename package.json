@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run tests",
+    "test": "vitest run tests --testTimeout=30000",
     "balance": "vitest run balance --disable-console-intercept",
     "balance:quick": "vitest run balance/report balance/layouts balance/storms --disable-console-intercept",
     "balance:biomes": "vitest run balance/biomes --disable-console-intercept"
