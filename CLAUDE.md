@@ -15,7 +15,8 @@ same piece of work.
 
 M1 (first slice) is playable end to end: the water cycle, wind cursor, tiles, thunderheads and Storms, desk
 events, Desk Fan and Lightning Rod, Seal the Jar with the Workbench and Shelf, saves and offline progress,
-sound and music, a settings dialog. PixelLab art is in for everything M1 planned except the jar glass, which
+sound and music, a settings dialog, a screen that fills the window (and Full screen), and a first-play tour
+with one-time tips and a Help page (GDD section 2, "First play"). PixelLab art is in for everything M1 planned except the jar glass, which
 stays drawn in code: tiles, gadgets, icons, clouds, the desk, prop animations, effect strips (bolt, splash,
 Bloom pop, Gust streaks), UI frames, nine sound effects and a music loop. Nobody has listened to the audio or
 reviewed the art yet.
@@ -195,6 +196,15 @@ Rules that are easy to get wrong:
   alone, and it counts the wait for the first snowpack), and plays the rounds of snow for real, slow to turn
   the pumps by its Storm delay. The engaged bot keeps a full snowpack for the next Storm.
 - Standing Order only buys stage gadgets and is switched off inside the copy that offline progress measures.
+- The screen fills the window (`fit` in `src/main.ts`). `VIEW` is the smallest layout, not a fixed one: the
+  panels widen, the frame stretches and the canvas is shown at whatever size fits. Nothing may assume the
+  frame is 640×360 or the canvas is drawn at 320×288 on screen; map pointer positions through
+  `getBoundingClientRect`, as `src/ui/input.ts` does.
+- The tour, the tips and the Help page are rows in `src/data/tutorial.ts`. A card points at a `data-tour`
+  anchor (`row-<key>` on every shop row, `tab-<tab>` on the tabs, and the names set in `src/ui/panels.ts`) or
+  at an area of the scene. A tip's moment is a kind checked by `tipDue` in `src/ui/tour.ts`. Their progress
+  lives in the settings (`tourStep`, `tipsSeen`), never in the save. Texts give no prices, so a balance
+  change cannot make them wrong; a renamed anchor or a new system needs its row checked.
   Offline pay never includes anything bought while away: it shops once, afterwards.
 
 ## Hard rules
@@ -225,7 +235,7 @@ src/
   data/       ids, balance numbers, heat (bands and steps), and one table per kind of content
   render/     scene (canvas), sprites (optional images with placeholders)
   ui/         panels (DOM), pages (statistics and the breakdown), text (shared wording), art (pictures in
-              panels), input (pointer and keys), dom (helpers)
+              panels), input (pointer and keys), tour (the first-play tour and tips), dom (helpers)
   save/       serialise, hydrate, migrate, export/import
   util/       number formatting
 tests/        Vitest, sim and save only

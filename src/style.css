@@ -34,7 +34,7 @@ body {
   place-items: center;
 }
 
-/* The whole game is laid out at 640x360 and scaled by a whole number in main.ts. */
+/* The whole game is laid out at 640x360 or more and scaled to fill the window by `fit` in main.ts. */
 .frame {
   position: relative;
   display: flex;
@@ -515,7 +515,7 @@ textarea {
 
 .topbar {
   position: relative;
-  height: 32px;
+  flex: none;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -557,17 +557,24 @@ textarea {
   pointer-events: none;
 }
 
+/* Room for the scene. The canvas is sized in main.ts to fill it without changing shape. */
+.stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
 .scene {
   display: block;
-  width: 320px;
-  height: 288px;
   image-rendering: pixelated;
   cursor: crosshair;
   touch-action: none;
 }
 
 .bottombar {
-  height: 40px;
+  flex: none;
   padding: 3px 6px;
   display: flex;
   flex-direction: column;
@@ -963,4 +970,102 @@ textarea {
 
 .settings .btn {
   text-align: left;
+}
+
+/* ---------- Help ---------- */
+
+.dialog.is-help {
+  width: 460px;
+}
+
+.help {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.glossary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 8px;
+}
+
+/* ---------- Tour and tips (src/ui/tour.ts) ---------- */
+
+.tour {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.tour-shade {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 26, 43, 0.55);
+}
+
+/* The ring around what a card is about. In the tour it also dims everything else. */
+.tour-spot {
+  position: absolute;
+  border: 1px solid var(--bloom);
+  border-radius: 3px;
+  box-shadow: 0 0 0 2000px rgba(31, 26, 43, 0.55);
+  animation: tour-ring 0.9s ease-in-out infinite alternate;
+}
+
+.tour-spot.is-tip {
+  box-shadow: none;
+}
+
+.tour-spot.is-still {
+  animation: none;
+}
+
+@keyframes tour-ring {
+  from {
+    border-color: var(--bloom);
+  }
+  to {
+    border-color: var(--paper);
+  }
+}
+
+.tour-card {
+  position: absolute;
+  width: 156px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  pointer-events: auto;
+}
+
+.tour-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.tour-title {
+  font-size: 8px;
+  font-weight: bold;
+  color: var(--bloom);
+}
+
+.tour-count {
+  flex: none;
+  font-size: 6px;
+  color: var(--paper-dim);
+}
+
+.tour-task {
+  color: var(--bloom);
+}
+
+.tour-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 3px;
+  margin-top: 2px;
 }

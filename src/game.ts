@@ -13,9 +13,30 @@ export interface Settings {
   volume: number;
   music: boolean;
   numberFormat: NumberFormat;
+  /** The tour step the player is on. `TOUR.length` once it is finished or skipped. */
+  tourStep: number;
+  /** Tips already shown, by id (`TIPS` in src/data/tutorial.ts). */
+  tipsSeen: string[];
 }
 
-export const DEFAULT_SETTINGS: Settings = { reducedMotion: false, motionChosen: false, volume: 0.6, music: true, numberFormat: 'short' };
+export const DEFAULT_SETTINGS: Settings = {
+  reducedMotion: false,
+  motionChosen: false,
+  volume: 0.6,
+  music: true,
+  numberFormat: 'short',
+  tourStep: 0,
+  tipsSeen: [],
+};
+
+/** A part of the jar under the pointer, for the info box. */
+export type ScenePart =
+  | { kind: 'sky' }
+  | { kind: 'slot'; slot: number }
+  | { kind: 'soil' }
+  | { kind: 'pool' }
+  | { kind: 'thunderhead' }
+  | { kind: 'deskEvent' };
 
 /** The one shared handle the scene, panels and input all read from. */
 export interface Game {
@@ -30,6 +51,8 @@ export interface Game {
   gustHeld: boolean;
   /** A dialog is covering the game. Keyboard shortcuts wait until it closes. */
   dialogOpen: boolean;
+  /** The part of the jar under the pointer, or null. The info box explains it. */
+  pointing: ScenePart | null;
   /** Short message shown under the jar for a few seconds. */
   toast(text: string): void;
   /** Floating text in the scene, in scene pixels. */

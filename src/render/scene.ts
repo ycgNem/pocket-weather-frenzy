@@ -28,6 +28,8 @@ export const POOL_Y = SOIL_Y + JAR.bands.soil;
 export const JAR_BOTTOM = JAR.y + JAR.height;
 export const THUNDER_RECT = { x: JAR.x + 140, y: JAR.y + 2, w: 96, h: 52 } as const;
 export const DESK_EVENT_RECT = { x: 280, y: 14, w: 32, h: 32 } as const;
+/** Where a click catches the desk event: a little more than the picture, so it is easy to hit. */
+export const DESK_EVENT_REACH = { x: DESK_EVENT_RECT.x - 6, y: DESK_EVENT_RECT.y - 6, w: 44, h: 52 } as const;
 /** Corner radii of the jar's inside: shoulders at the top, base at the bottom. */
 const JAR_RADII = [18, 18, 8, 8];
 const NECK = { x: JAR.x + 40, y: JAR.y - 12, w: JAR.width - 80, h: 12 } as const;

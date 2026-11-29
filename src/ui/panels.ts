@@ -35,8 +35,9 @@ import {
   type TileDef,
 } from '../data/tiles';
 import { UPGRADES } from '../data/upgrades';
+import { GLOSSARY, KEYS } from '../data/tutorial';
 import { BRANCH_NAMES, WORKBENCH } from '../data/workbench';
-import type { Game } from '../game';
+import type { Game, ScenePart } from '../game';
 import { hasSticker, stickerProgress } from '../sim/stickers';
 import { totalWater, waitFor } from '../sim/cycle';
 import {
@@ -127,6 +128,10 @@ export interface PanelActions {
   reset(): void;
   /** Seals the jar and starts one of this kind, or of the same kind again when none is given. */
   seal(biome?: BiomeId): number;
+  /** Starts the tour again from the first step. */
+  restartTour(): void;
+  /** Enters or leaves the browser's full screen. */
+  toggleFullscreen(): void;
 }
 
 export interface Mounts {
@@ -248,6 +253,9 @@ function biomesShown(state: GameState): boolean {
   return state.biome !== FIRST_BIOME || openBiomes(state).length > 1 || state.shelf.some((jar) => jar.biome !== FIRST_BIOME);
 }
 
+/** Until a first jar has earned this much, the info box starts by saying it explains whatever is pointed at. */
+const NEW_PLAYER_BLOOM = 1_000;
+
 /** How many gadgets one click on the Gadgets tab buys. */
 const BUY_AMOUNTS = [
   { label: '×1', amount: 1 },
@@ -312,6 +320,7 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
   }
 
   const cycleBox = h('div', 'cycle');
+  cycleBox.dataset.tour = 'cycle';
   const cycleParts = new Map<FlowId, { el: HTMLButtonElement; meter: Meter; wait: HTMLElement; tag: HTMLElement }>();
   /** The stage the pointer or keyboard focus is on. Its rate breakdown shows in the info box. */
   let hoveredFlow: FlowId | null = null;
@@ -341,6 +350,7 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
     cycleBox.append(el);
   }
   const waterLine = h('div', 'line');
+  waterLine.dataset.tour = 'water';
 
   // The two held clouds share one compact layout: name and status, two meters side by side, a slider.
   const boxHead = (title: string, status: HTMLElement): HTMLElement => {
@@ -362,6 +372,7 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
   };
 
   const stormBox = h('div', 'box');
+  stormBox.dataset.tour = 'storm';
   const stormWater = meter('thunder');
   const stormCharge = meter('charge');
   const stormStatus = h('span', 'box-status');
@@ -387,6 +398,7 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
   );
 
   const fogBox = h('div', 'box');
+  fogBox.dataset.tour = 'fog';
   fogBox.title =
     'Water kept as fog does not rain. Fern Groves and Villages earn more under it, the more the longer the air has been calm. A Storm tears it down.';
   const fogWater = meter('fog');
@@ -410,6 +422,7 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
   );
 
   const heatBox = h('div', 'box');
+  heatBox.dataset.tour = 'heat';
   heatBox.title =
     'Heat is moved, never made. A Heat Pump carries one step of it between two bands that touch, and can be sent back at any time.';
   const heatStatus = h('span', 'box-status');
@@ -460,6 +473,11 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
     footer.append(button);
     return button;
   };
+  const helpButton = footerButton('Help', () => showHelp());
+  helpButton.classList.add('primary');
+  const screenButton = footerButton('Full screen', () => actions.toggleFullscreen());
+  const showScreenState = (): void => setText(screenButton, document.fullscreenElement ? 'Exit full screen' : 'Full screen');
+  document.addEventListener('fullscreenchange', showScreenState);
   footerButton('Save', () => {
     actions.save();
     game.toast('Saved.');
@@ -493,6 +511,7 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
   for (const tab of Object.keys(TAB_LABELS) as TabId[]) {
     const button = h('button', 'tab', TAB_LABELS[tab]);
     button.type = 'button';
+    button.dataset.tour = `tab-${tab}`;
     button.addEventListener('click', () => selectTab(tab));
     tabButtons.set(tab, button);
     tabBar.append(button);
@@ -562,11 +581,13 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
   const shelfList = h('div', 'line dim');
 
   tabBodies.get('gadgets')?.append(amountPicker, autoButton, gadgetRows.el);
-  tabBodies.get('land')?.append(landPicker, landDetail, landRows.el, windTitle, windPicker, windHelp);
+  const landHelp = h('div', 'line dim', 'Pick a slot to open, plant or level it. × is locked ground.');
+  tabBodies.get('land')?.append(landPicker, landHelp, landDetail, landRows.el, windTitle, windPicker, windHelp);
   tabBodies.get('upgrades')?.append(upgradeRows.el, upgradeCount);
   tabBodies.get('shelf')?.append(shelfHead, benchButton, shelfRows.el, benchList, shelfList);
 
   const info = h('div', 'info');
+  info.dataset.tour = 'info';
   mounts.right.append(tabBar, ...tabBodies.values(), info);
   selectTab('gadgets');
 
@@ -584,8 +605,8 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
     onClick(): boolean | void;
   }
 
-  /** `wide` for pages of figures, `sheet` for the sticker sheet, `tree` for the Workbench. */
-  type DialogSize = 'normal' | 'wide' | 'sheet' | 'tree';
+  /** `wide` for pages of figures, `sheet` for the sticker sheet, `tree` for the Workbench, `help` for Help. */
+  type DialogSize = 'normal' | 'wide' | 'sheet' | 'tree' | 'help';
 
   function showModal(
     title: string,
@@ -594,7 +615,7 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
     extra?: HTMLElement,
     size: DialogSize = 'normal',
   ): void {
-    for (const each of ['wide', 'sheet', 'tree'] as const) dialog.classList.toggle(`is-${each}`, size === each);
+    for (const each of ['wide', 'sheet', 'tree', 'help'] as const) dialog.classList.toggle(`is-${each}`, size === each);
     const row = h('div', 'dialog-buttons');
     for (const spec of buttons) {
       const button = h('button', spec.primary ? 'btn primary' : 'btn', spec.label);
@@ -829,6 +850,32 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
     showModal('The Shelf and the Workbench', [], [{ label: 'Close', primary: true, onClick: () => undefined }], box, 'tree');
   }
 
+  function showHelp(): void {
+    const box = h('div', 'help');
+    const words = h('div', 'glossary');
+    for (const { term, meaning } of GLOSSARY) {
+      const entry = h('div', 'glossary-entry');
+      entry.append(h('span', 'section-title', term), h('span', 'line', ` ${meaning}`));
+      words.append(entry);
+    }
+    box.append(
+      h('div', 'line', 'Point at anything, a row, a stage or a part of the jar, and the box at the bottom right says what it is.'),
+      words,
+      h('div', 'section-title', 'Keys'),
+      h('div', 'line', KEYS.join(' · ')),
+    );
+    showModal(
+      'Help',
+      [],
+      [
+        { label: 'Replay the tour', onClick: () => actions.restartTour() },
+        { label: 'Close', primary: true, onClick: () => undefined },
+      ],
+      box,
+      'help',
+    );
+  }
+
   function showSettings(): void {
     const { settings } = game;
     const box = h('div', 'settings');
@@ -1004,7 +1051,7 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
               ? 'Jar is full'
               : bulk.count > 1
                 ? `${bulk.count} for ${formatNumber(bulk.cost)} Bloom`
-                : `${formatNumber(cost)} Bloom`,
+                : `${formatNumber(cost)} Bloom · ${def.does}`,
         disabled: blocked !== null,
         onClick: () => {
           const count = buyGadgets(game.state, id, amount);
@@ -1271,6 +1318,51 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
     return lines;
   }
 
+  /** What the part of the jar under the pointer is, for the info box. */
+  function pointingLines(part: ScenePart, snap: ReturnType<typeof steadySnapshot>): string[] {
+    const { state } = game;
+    const ml = (reservoir: ReservoirId): string => `${formatNumber(state.water[reservoir])} ml`;
+    switch (part.kind) {
+      case 'sky':
+        return [
+          'The sky. Vapor rising from the pool gathers into cloud (Condense), and cloud rains on the land (Rain).',
+          `Vapor ${ml('vapor')} · cloud ${ml('cloud')}`,
+          'Sweep the cursor through it to stir up a Gust.',
+        ];
+      case 'soil':
+        return [`The soil. Rain soaks in and drains back into the pool (Collect).`, `Soil ${ml('soil')}`];
+      case 'pool':
+        return [`The pool. Light warms its water into vapor (Evaporate).`, `Pool ${ml('pool')}`];
+      case 'thunderhead':
+        return [
+          'The thunderhead. It keeps a share of the new cloud and charges up.',
+          isRipe(state) ? 'It is ripe: click it, or press S, to release a Storm.' : 'Once it is ripe, click it or press S for a Storm.',
+        ];
+      case 'deskEvent': {
+        const pending = state.deskEvent;
+        if (!pending) return [];
+        const def = DESK_EVENTS[pending.id];
+        return [`${def.name}: ${def.blurb}`, 'Click it before it goes, or press E.'];
+      }
+      case 'slot': {
+        const slot = state.slots[part.slot];
+        if (!slot) return [];
+        if (!slot.unlocked) {
+          return slotOpensIn(part.slot, state.biome)
+            ? ['Locked ground. Rain falls here too, but earns nothing until you open it on the Land tab.']
+            : [`${closedGroundName(state)}: it cannot be opened in this kind of jar. Rain here earns nothing.`];
+        }
+        const def = tileRules(TILES[slot.tile], slot.level);
+        const income = snap.income.slots[part.slot];
+        return [
+          `${def.name}${slot.tile === 'dirt' ? '' : `, level ${slot.level}`}: ${def.blurb}`,
+          `${formatNumber(tileValue(def, slot.level))} Bloom per ml of rain. Gets ${formatPercent(income?.weight ?? 0)} of the rain.`,
+          'Click to keep the rain here, again to let it go. Plant and level land on the Land tab.',
+        ];
+      }
+    }
+  }
+
   // ---------- Hints ----------
 
   function currentHint(bottleneck: FlowId): string {
@@ -1331,7 +1423,7 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
 
     // Lap and cycle.
     const lap = report.lap;
-    setText(lapTitle, `Lap ${formatTime(lap.lapTime)} · rain ${formatNumber(report.flows.rain + report.flows.stormRain)} ml/s`);
+    setText(lapTitle, `Water cycle · one Lap ${formatTime(lap.lapTime)}`);
     for (const row of CYCLE_ROWS) {
       const parts = cycleParts.get(row.flow);
       const segment = lapSegments.get(row.flow);
@@ -1722,11 +1814,16 @@ export function createPanels(mounts: Mounts, game: Game, actions: PanelActions):
         infoLines ??
         (hoveredFlow
           ? flowLines(hoveredFlow)
-          : [
-              `Settled income ${formatNumber(snap.income.total)}/s with nobody touching the jar.`,
-              bloomParts.length > 0 ? `All Bloom ×${formatNumber(snap.income.mult)}:` : 'No Bloom multipliers yet.',
-              ...bloomParts.map(factorLine),
-            ])
+          : game.pointing
+            ? pointingLines(game.pointing, snap)
+            : [
+                ...(state.corksAllTime === 0 && state.bloomThisJar < NEW_PLAYER_BLOOM
+                  ? ['Point at anything to see what it is.']
+                  : []),
+                `Rain ${formatNumber(report.flows.rain + report.flows.stormRain)} ml/s. Settled income ${formatNumber(snap.income.total)}/s with nobody touching the jar.`,
+                bloomParts.length > 0 ? `All Bloom ×${formatNumber(snap.income.mult)}:` : 'No Bloom multipliers yet.',
+                ...bloomParts.map(factorLine),
+              ])
       ).join('\n'),
     );
   }

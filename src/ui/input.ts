@@ -1,9 +1,22 @@
 import { COLOR, JAR, SCENE } from '../config';
 import { DESK_EVENTS } from '../data/deskEvents';
-import type { Game } from '../game';
-import { DESK_EVENT_RECT, SKY, SOIL_Y, THUNDER_RECT, TILES_Y, inRect, slotAtX, slotCenterX, type Scene } from '../render/scene';
+import type { Game, ScenePart } from '../game';
+import {
+  DESK_EVENT_REACH,
+  DESK_EVENT_RECT,
+  JAR_BOTTOM,
+  POOL_Y,
+  SKY,
+  SOIL_Y,
+  THUNDER_RECT,
+  TILES_Y,
+  inRect,
+  slotAtX,
+  slotCenterX,
+  type Scene,
+} from '../render/scene';
 import { catchDeskEvent } from '../sim/deskEvents';
-import { catchBolt, isRipe, releaseStorm } from '../sim/storm';
+import { catchBolt, isRipe, releaseStorm, thunderEnabled } from '../sim/storm';
 import { holdGust, setFocus, sweep } from '../sim/tick';
 import { formatNumber } from '../util/format';
 
@@ -39,9 +52,26 @@ export function bindInput(canvas: HTMLCanvasElement, game: Game, scene: Scene): 
     setFocus(game.state, hover ?? pinned);
   }
 
+  /** Which part of the jar is at this point, for the info box. */
+  function partAt(x: number, y: number): ScenePart | null {
+    const { state } = game;
+    if (state.deskEvent && inRect(x, y, DESK_EVENT_REACH)) return { kind: 'deskEvent' };
+    if (thunderEnabled(state) && inRect(x, y, THUNDER_RECT)) return { kind: 'thunderhead' };
+    if (x < JAR.x || x >= JAR.x + JAR.width) return null;
+    if (inRect(x, y, SKY)) return { kind: 'sky' };
+    if (y >= TILES_Y && y < SOIL_Y) {
+      const slot = slotAtX(x);
+      return slot === null ? null : { kind: 'slot', slot };
+    }
+    if (y >= SOIL_Y && y < POOL_Y) return { kind: 'soil' };
+    if (y >= POOL_Y && y < JAR_BOTTOM) return { kind: 'pool' };
+    return null;
+  }
+
   canvas.addEventListener('pointermove', (event) => {
     const p = toScene(event);
     scene.cursor = p;
+    game.pointing = partAt(p.x, p.y);
     if (last && inRect(p.x, p.y, SKY)) sweep(game.state, Math.hypot(p.x - last.x, p.y - last.y));
     last = p;
     hover = p.y >= JAR.y && p.y < SOIL_Y ? slotAtX(p.x) : null;
@@ -51,6 +81,7 @@ export function bindInput(canvas: HTMLCanvasElement, game: Game, scene: Scene): 
 
   canvas.addEventListener('pointerleave', () => {
     scene.cursor = null;
+    game.pointing = null;
     last = null;
     hover = null;
     applyFocus();
@@ -115,7 +146,7 @@ export function bindInput(canvas: HTMLCanvasElement, game: Game, scene: Scene): 
   canvas.addEventListener('pointerdown', (event) => {
     const p = toScene(event);
     if (tryCatchBolt(p.x, p.y)) return;
-    if (game.state.deskEvent && inRect(p.x, p.y, { x: DESK_EVENT_RECT.x - 6, y: DESK_EVENT_RECT.y - 6, w: 44, h: 52 })) {
+    if (game.state.deskEvent && inRect(p.x, p.y, DESK_EVENT_REACH)) {
       doCatchDeskEvent();
       return;
     }

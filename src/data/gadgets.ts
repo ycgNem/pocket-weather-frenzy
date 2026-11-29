@@ -15,6 +15,8 @@ export type GadgetEffect =
 export interface GadgetDef {
   name: string;
   blurb: string;
+  /** What it does in two or three words, shown on its shop row beside the price. */
+  does: string;
   baseCost: number;
   /** Cost multiplier per one already owned. */
   growth: number;
@@ -30,6 +32,7 @@ export const GADGETS: Record<GadgetId, GadgetDef> = {
   sunLens: {
     name: 'Sun Lens',
     blurb: 'Focuses light on the pool. Speeds up Evaporate.',
+    does: 'faster Evaporate',
     baseCost: 10,
     growth: 1.5,
     effect: { kind: 'stage', stage: 'evaporate', perLevel: 1 },
@@ -38,6 +41,7 @@ export const GADGETS: Record<GadgetId, GadgetDef> = {
   dewCoil: {
     name: 'Dew Coil',
     blurb: 'A cold copper coil. Speeds up Condense.',
+    does: 'faster Condense',
     baseCost: 20,
     growth: 1.5,
     effect: { kind: 'stage', stage: 'condense', perLevel: 1 },
@@ -46,6 +50,7 @@ export const GADGETS: Record<GadgetId, GadgetDef> = {
   rainChime: {
     name: 'Rain Chime',
     blurb: 'Rattles the clouds. Speeds up Rain.',
+    does: 'faster Rain',
     baseCost: 50,
     growth: 1.5,
     effect: { kind: 'stage', stage: 'rain', perLevel: 1 },
@@ -54,6 +59,7 @@ export const GADGETS: Record<GadgetId, GadgetDef> = {
   dripChannel: {
     name: 'Drip Channel',
     blurb: 'Guides run-off home. Speeds up Collect.',
+    does: 'faster Collect',
     baseCost: 80,
     growth: 1.5,
     effect: { kind: 'stage', stage: 'collect', perLevel: 1 },
@@ -62,6 +68,7 @@ export const GADGETS: Record<GadgetId, GadgetDef> = {
   dropper: {
     name: 'Dropper',
     blurb: 'Adds new water to the jar. More water, more rain per lap.',
+    does: 'more water',
     baseCost: 30,
     growth: 1.3,
     effect: { kind: 'water', ml: 25 },
@@ -70,6 +77,7 @@ export const GADGETS: Record<GadgetId, GadgetDef> = {
   deskFan: {
     name: 'Desk Fan',
     blurb: 'Keeps a breeze going while you are away, and lets you set a wind pattern.',
+    does: 'a steady breeze',
     baseCost: 1_000,
     growth: 4,
     max: 5,
@@ -80,6 +88,7 @@ export const GADGETS: Record<GadgetId, GadgetDef> = {
   lightningRod: {
     name: 'Lightning Rod',
     blurb: 'Catches the bolts you miss, at reduced value.',
+    does: 'catches bolts',
     baseCost: 10_000,
     growth: 4,
     max: 5,
@@ -92,6 +101,7 @@ export const GADGETS: Record<GadgetId, GadgetDef> = {
     blurb:
       'Carries one step of heat between two bands that touch, and can be sent back at any time. It makes none: ' +
       'send a Hot Spring\'s warmth up while snow builds, and let it back to thaw.',
+    does: 'moves heat',
     baseCost: 2_000,
     growth: 5,
     max: 4,

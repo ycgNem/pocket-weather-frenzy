@@ -141,6 +141,14 @@ Each step ends with something you can run.
 - [x] Balance pass against the targets below (bot in `balance/`, run with `npm run balance`)
 - [x] Settings: volume, music on/off, reduced motion (no shake or flash), number format
 
+**1.13 First play** (added 2026-11-29, after the owner's first look: "I really don't know what anything is")
+- [x] The game fills the window, and Full screen (button or F) fills the screen (GDD section 2)
+- [x] A nine-step tour on first load that the player does on the real jar: sweep a Gust, aim the rain, buy a
+      Sun Lens, open the Land tab. Skippable, and replayed from Help
+- [x] One-time tips the first time each system turns up (thunderhead, Storm, desk event, Upgrades, a full jar,
+      a Cork, and the M2 and M3 systems), a Help page of words and keys, every part of the jar explained in the
+      info box when pointed at, and what each gadget does on its shop row
+
 ### Pacing targets
 
 Measured with `npm run balance` on 2026-11-27, after the end-of-M2 re-price. "Active" is a bot that sweeps, aims,

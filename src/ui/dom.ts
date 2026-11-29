@@ -76,6 +76,8 @@ export function rowList(onDenied?: () => void): RowList {
   function make(spec: RowSpec): RowRecord {
     const button = h('button', 'row');
     button.type = 'button';
+    // What the tour points at (src/data/tutorial.ts).
+    button.dataset.tour = `row-${spec.key}`;
     const top = h('span', 'row-top');
     const title = h('span', 'row-title');
     const right = h('span', 'row-right');

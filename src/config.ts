@@ -3,11 +3,20 @@
  * Balance numbers do not live here. They belong in src/data once M1 starts.
  */
 
-/** Whole-game logical resolution. Scaled up by whole numbers only. */
+/**
+ * The smallest logical layout. It is scaled to fill the window, and whatever the window has beyond this
+ * shape goes to the panels and the room around the scene (`fit` in main.ts).
+ */
 export const VIEW = { width: 640, height: 360 } as const;
 
-/** Width of each side panel, in logical pixels. */
+/** Width of each side panel, in logical pixels, before the window gives it more. */
 export const PANEL_WIDTH = 160;
+
+/** The most a side panel widens on a wide window. Anything beyond goes around the scene. */
+export const PANEL_GROW = 80;
+
+/** Heights of the bars above and below the scene. */
+export const BAR = { top: 32, bottom: 40 } as const;
 
 /** The desk scene canvas. */
 export const SCENE = { width: 320, height: 288 } as const;

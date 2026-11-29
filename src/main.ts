@@ -1,7 +1,8 @@
 import './style.css';
 import { createAudio } from './audio/audio';
 import { BALANCE } from './data/balance';
-import { PANEL_WIDTH, SCENE, VIEW } from './config';
+import { BAR, PANEL_GROW, PANEL_WIDTH, SCENE, VIEW } from './config';
+import { TOUR } from './data/tutorial';
 import { DEFAULT_SETTINGS, type Game, type Settings } from './game';
 import { createScene } from './render/scene';
 import { loadSprites } from './render/sprites';
@@ -16,6 +17,7 @@ import type { GameState } from './sim/types';
 import { h } from './ui/dom';
 import { bindInput } from './ui/input';
 import { createPanels } from './ui/panels';
+import { createTour } from './ui/tour';
 import { NUMBER_FORMATS, setNumberFormat, type NumberFormat } from './util/format';
 
 const SETTINGS_KEY = 'pocket-weather-frenzy:settings';
@@ -26,6 +28,7 @@ const AWAY_SECONDS = BALANCE.offline.minSeconds;
 function loadSettings(): Settings {
   const settings: Settings = {
     ...DEFAULT_SETTINGS,
+    tipsSeen: [],
     reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
   };
   try {
@@ -43,6 +46,12 @@ function loadSettings(): Settings {
       if (typeof stored.music === 'boolean') settings.music = stored.music;
       const format = NUMBER_FORMATS.find((candidate: NumberFormat) => candidate === stored.numberFormat);
       if (format) settings.numberFormat = format;
+      if (typeof stored.tourStep === 'number' && Number.isInteger(stored.tourStep)) {
+        settings.tourStep = Math.max(0, Math.min(TOUR.length, stored.tourStep));
+      }
+      if (Array.isArray(stored.tipsSeen)) {
+        settings.tipsSeen = stored.tipsSeen.filter((id): id is string => typeof id === 'string');
+      }
     }
   } catch {
     // Fall back to defaults.
@@ -56,27 +65,49 @@ function boot(): void {
 
   // ---- Layout: [left panel][top bar / scene / bottom bar][right panel] ----
   const frame = h('div', 'frame');
-  frame.style.width = `${VIEW.width}px`;
-  frame.style.height = `${VIEW.height}px`;
   const left = h('aside', 'panel panel-left');
   const right = h('aside', 'panel panel-right');
-  left.style.width = right.style.width = `${PANEL_WIDTH}px`;
   const centre = h('main', 'centre');
   const top = h('div', 'topbar');
+  top.style.height = `${BAR.top}px`;
+  const stage = h('div', 'stage');
   const canvas = h('canvas', 'scene');
   canvas.width = SCENE.width;
   canvas.height = SCENE.height;
+  stage.append(canvas);
   const bottom = h('div', 'bottombar');
-  centre.append(top, canvas, bottom);
+  bottom.style.height = `${BAR.bottom}px`;
+  centre.append(top, stage, bottom);
   frame.append(left, centre, right);
   app.append(frame);
 
+  /**
+   * Fills the window. The layout is scaled so that its smallest shape (VIEW) just fits, then stretched to the
+   * window's own shape: a wider window widens the panels, up to PANEL_GROW each, and leaves the rest around
+   * the scene; a taller one makes the panels taller. The scene grows to fill the room it has.
+   */
   const fit = (): void => {
-    const scale = Math.max(1, Math.floor(Math.min(window.innerWidth / VIEW.width, window.innerHeight / VIEW.height)));
+    const width = Math.max(1, window.innerWidth);
+    const height = Math.max(1, window.innerHeight);
+    const scale = Math.min(width / VIEW.width, height / VIEW.height);
+    const wide = width / scale;
+    const tall = height / scale;
+    const panel = PANEL_WIDTH + Math.min(PANEL_GROW, (wide - VIEW.width) / 2);
+    frame.style.width = `${wide}px`;
+    frame.style.height = `${tall}px`;
+    left.style.width = right.style.width = `${panel}px`;
+    const room = Math.min((wide - 2 * panel) / SCENE.width, (tall - BAR.top - BAR.bottom) / SCENE.height);
+    canvas.style.width = `${SCENE.width * room}px`;
+    canvas.style.height = `${SCENE.height * room}px`;
     frame.style.transform = `scale(${scale})`;
   };
   window.addEventListener('resize', fit);
   fit();
+
+  const toggleFullscreen = (): void => {
+    if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+    else void document.documentElement.requestFullscreen?.().catch(() => undefined);
+  };
 
   // ---- Game ----
   loadSprites();
@@ -95,6 +126,7 @@ function boot(): void {
     selectedSlot: 2,
     settings: loadSettings(),
     dialogOpen: false,
+    pointing: null,
     gustHeld: false,
     toast: () => undefined,
     pop: (text, x, y, color) => scene.pop(text, x, y, color),
@@ -158,6 +190,9 @@ function boot(): void {
       game.state = createGame((Date.now() & 0xffffffff) >>> 0);
       game.report = step(game.state);
       game.selectedSlot = 2;
+      // A fresh start gets the tour and every tip again.
+      game.settings.tipsSeen = [];
+      tour.restart();
     },
     seal: (biome) => {
       const corks = sealJar(game.state, biome);
@@ -168,8 +203,19 @@ function boot(): void {
       }
       return corks;
     },
+    restartTour: () => tour.restart(),
+    toggleFullscreen,
   });
   const input = bindInput(canvas, game, scene);
+  // After the panels, so the card sits above them and finds their anchors.
+  const tour = createTour(frame, canvas, game, save);
+
+  window.addEventListener('keydown', (event) => {
+    if (event.code !== 'KeyF' || event.repeat || game.dialogOpen || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target;
+    if (target instanceof HTMLTextAreaElement || (target instanceof HTMLInputElement && target.type === 'text')) return;
+    toggleFullscreen();
+  });
   if (offline) panels.showOffline(offline);
 
   // ---- Loop: fixed sim steps, drawn every frame ----
@@ -206,6 +252,8 @@ function boot(): void {
     );
     scene.draw(game, now / 1000, Math.min(elapsed, 0.1));
     panels.update();
+    // Real time, so a slow frame rate does not stretch the tour's "hold it for two seconds".
+    tour.update(Math.min(elapsed, 1));
 
     sinceSave += elapsed;
     if (sinceSave >= AUTOSAVE_SECONDS) {

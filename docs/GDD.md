@@ -39,7 +39,11 @@ currency), Roblox rebirth simulators (collection and rebirth cadence), Rusty's R
 
 ## 2. The screen
 
-Base resolution 640×360, integer-scaled (×2 = 720p, ×3 = 1080p).
+The layout is 640×360 at its smallest and fills the window. It is scaled until that shape just fits, then
+stretched to the window's own shape: on a wider window each side panel grows by up to 80 px and the rest goes
+around the scene, and on a taller one the panels get taller. The scene grows to fill the room it has, so the
+scale is not a whole number. **Full screen** (a button under the left panel, or F) fills the whole screen.
+The sizes in the drawing below are the smallest ones.
 
 ```
 +-----------+------------------------+-----------+
@@ -76,6 +80,26 @@ Base resolution 640×360, integer-scaled (×2 = 720p, ×3 = 1080p).
 
 The scene changes as you progress: the jar gets greener, gadgets pile up, the shelf behind the desk fills with
 sealed jars, and each vessel tier (section 10) replaces the jar itself.
+
+### First play: the tour, tips and Help
+
+A first look at the screen told the owner nothing ("I really don't know what anything is"), so the game
+teaches itself. All of it is data in `src/data/tutorial.ts`, and none of it changes the game.
+
+- **The tour** starts on first load. Nine cards, each beside a ringed part of the screen with the rest dimmed:
+  the jar and Bloom, the water cycle and the Lap, the slowest stage, fill the Gust to 60%, hold the rain over
+  a Meadow for two seconds, buy a gadget, the Dropper, open the Land tab, and the loop in one line. The four
+  with something to do wait until the player has done it on the real jar. Clicks pass through to the game. Every card can skip the step or the
+  whole tour. Progress is kept with the settings, not the save, so an import does not replay it.
+- **Tips** come after the tour, once each, the first time a system turns up: a ripe thunderhead, a Storm, a
+  desk event, Upgrades, the Desk Fan, a full jar, the thunderhead, a jar worth a Cork, Corks to spend, a choice
+  of jar, Fog, temperature. A tip rings what it is about without dimming the game. A tip about something
+  that passes (a ripe thunderhead, a Storm, a desk event) closes by itself when the moment is over.
+- **Help** (under the left panel) is a page of what the words mean and what the keys do, and replays the
+  tour. "Erase everything" also starts the tour and the tips again.
+- **Pointing explains.** The info box says what any part of the jar is when the pointer is over it (sky,
+  each slot, soil, pool, the thunderhead, a desk event), as it already did for shop rows and cycle rows. Each
+  gadget's shop row says what it does beside its price ("10 Bloom · faster Evaporate").
 
 ---
 
